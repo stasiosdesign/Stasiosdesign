@@ -25,7 +25,7 @@ This repository is also **the development environment for the shared CMS**: its 
 
 ## Deployment and environment
 
-`vercel.ts` provides clean URLs, the `/index` redirects and staging’s `X-Robots-Tag: noindex` header. `PUBLIC_FORM_ENDPOINT` (contact form) lives in Vercel env vars and a git-ignored `.env`; it is not set yet. Fonts come from an Adobe Fonts kit tied to the production domain. The public domain is still served by Webflow (DNS at Porkbun); the Vercel build is https://stasiosdesign.vercel.app. Moving the domain is on hold until the form has an endpoint.
+`vercel.ts` provides clean URLs, the `/index` and `/sitemap.xml` redirects and staging’s `X-Robots-Tag: noindex` header. `PUBLIC_FORM_ENDPOINT` (contact form) lives in Vercel env vars and a git-ignored `.env`; it is not set yet. Fonts come from an Adobe Fonts kit tied to the production domain. The public domain is still served by Webflow (DNS at Porkbun); the Vercel build is https://stasiosdesign.vercel.app. Moving the domain is on hold until the form has an endpoint.
 
 ## The CMS
 

@@ -54,17 +54,17 @@ const docAttrs = doc ? pageDoc(doc.id, doc.type) : {};
 const staging = __DEPLOYMENT__ !== 'production';
 
 // Search and sharing (src/lib/seo.ts). Canonical addresses are the site's
-// domain (astro.config.mjs, site). Shared images are absolute, so they come
-// from wherever production is served: until the domain moves from Webflow,
-// that is the Vercel address (VERCEL_PROJECT_PRODUCTION_URL).
+// domain (astro.config.mjs, site), and so are the shared images: absolute,
+// on www, the address every page is served from. (Vercel's
+// VERCEL_PROJECT_PRODUCTION_URL would name the bare domain, which only
+// redirects to www.)
 const seo = seoFor(Astro.url.pathname);
 // The 404 page has no address of its own to name.
 const notFound = seo === NOT_FOUND;
 const origin = String(Astro.site ?? 'https://www.stasiosdesign.com').replace(/\/$/, '');
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
 const canonical = origin + (seo.canonical ?? (path || '/'));
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const imageUrl = `${host ? `https://${host}` : origin}/assets/images/${seo.image}`;
+const imageUrl = `${origin}/assets/images/${seo.image}`;
 const robots = staging || seo.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
 const schema = JSON.stringify(graph(seo, origin, canonical, title));
 ---

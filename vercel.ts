@@ -3,7 +3,8 @@
    (Vercel reads this or a vercel.json, never both.)
 
    The same for production and staging: the Astro build, clean URLs (Vercel
-   serves dist/work.html at /work) and the two /index redirects. Production is
+   serves dist/work.html at /work), the two /index redirects and Webflow's old
+   sitemap address. Production is
    `main` (VERCEL_ENV "production"); every other deployment, staging included,
    is "preview". */
 import type { VercelConfig } from '@vercel/config/v1';
@@ -24,6 +25,8 @@ export const config: VercelConfig = {
   redirects: [
     { source: '/index.html', destination: '/', permanent: true },
     { source: '/index', destination: '/', permanent: true },
+    // Webflow's sitemap address, which Search Console may still read
+    { source: '/sitemap.xml', destination: '/sitemap-index.xml', permanent: true },
   ],
   headers: [
     // The build stamp (astro.config.mjs): read by the Studio, on another

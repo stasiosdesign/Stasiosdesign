@@ -108,8 +108,9 @@ their originals as canonical) and stay out of the sitemap.
 The Open Graph images (`public/assets/images/og-*.jpg`, 1200 x 630) are drawn by
 `scripts/og-images`: change a card in `template.html`, then, with `npm run dev` running, run
 `node scripts/og-images/render.mjs` (it uses an installed Edge or Chrome). Shared images are
-absolute and come from the production deployment's own address
-(`VERCEL_PROJECT_PRODUCTION_URL`), so they work before the domain moves from Webflow.
+absolute and on the site's domain (`https://www.stasiosdesign.com/assets/images/...`), like the
+canonical address. Vercel's own variable for the production address would name the bare
+`stasiosdesign.com`, which only redirects to www.
 
 ## Things to know
 
