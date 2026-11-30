@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { UNLISTED } from './src/lib/seo.ts';
 
 /* One codebase, built two ways, both fully static. Which one comes from
    Vercel (VERCEL_ENV), never from a hostname, so a custom domain changes
@@ -68,7 +69,8 @@ export default defineConfig({
   compressHTML: false,
 
   integrations: [
-    sitemap({ filter: (page) => !page.endsWith('/404') }),
+    // Pages kept out of search (src/lib/seo.ts, noindex) are kept out of the sitemap too.
+    sitemap({ filter: (page) => !UNLISTED.some((path) => page.replace(/\/$/, '').endsWith(path)) }),
     buildStamp(),
   ],
 

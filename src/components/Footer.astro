@@ -1,21 +1,20 @@
 ---
 import { getDocument, pageDoc, reader } from '../cms/content';
 import * as D from '../cms/defaults';
+import { telHref } from '../lib/phone';
 
 /**
  * The "contact me" footer that closes every page except Let's Talk. Three
  * small variants exist on the site, expressed as props rather than copies.
  */
 interface Props {
-  /** Where the "Get a free quote" button goes. The case studies use a mailto. */
-  quoteHref?: string;
   /** Put the "Get in contact" heading before the "Book a call" block (all pages but Home and About). */
   contactFirst?: boolean;
   /** The Work page's SOCIALS heading carries an extra class. */
   socialsClass?: string;
 }
 
-const { quoteHref = '/lets-talk', contactFirst = false, socialsClass } = Astro.props;
+const { contactFirst = false, socialsClass } = Astro.props;
 
 // The footer's words are the home page document's footer section (studio/schemaTypes/pages/home.ts),
 // each falling back to its own (src/cms/defaults.ts); the email and phone links follow them
@@ -23,7 +22,7 @@ const { t } = reader(await getDocument('homePage'), D.homePage);
 const email = t('footer.email');
 const phone = t('footer.phone');
 const mailto = `mailto:${email}?subject=Hi%20Stas%2C%20I%20need%20a%20Website`;
-const tel = `tel:${phone.replace(/\s+/g, '')}`;
+const tel = telHref(phone);
 ---
 
 <section class="section-vh footer" {...pageDoc('homePage')}>
@@ -58,10 +57,10 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
               </div>
               <div class="social-hover"></div>
             </a>
-            <a data-w-id="c870a6ee-0326-a77a-59ee-7f921c770241" href="https://www.linkedin.com/in/anastasios-anastasiou-32a1a5195/" target="_blank" class="footer-social-button w-inline-block">
+            <a data-w-id="c870a6ee-0326-a77a-59ee-7f921c770241" href="https://www.linkedin.com/in/stas-anastasiou-32a1a5195/" target="_blank" class="footer-social-button w-inline-block">
               <div class="footer-social">
                 <div class="social-text">
-                  <div class="social-name">Linkedin</div>
+                  <div class="social-name">LinkedIn</div>
                   <div class="account-name" data-page-field="footer.linkedin">{t('footer.linkedin')}</div>
                 </div>
                 <div class="social-graphic">
@@ -119,9 +118,9 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
         )}
         <div class="div-block-206">
           <a href={tel} class="_2-container w-inline-block">
-            <div class="text-block-79">07468493102</div>
+            <div class="text-block-79">{phone}</div>
           </a>
-          <a href={quoteHref} class="free-quote-button-footer-lets-talk w-inline-block">
+          <a href="/lets-talk" class="free-quote-button-footer-lets-talk w-inline-block">
             <div class="free-quote-button-footer-text" data-page-field="footer.quoteButton">{t('footer.quoteButton')}</div>
           </a>
         </div>
@@ -129,9 +128,9 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
           <div class:list={['text-block-69', socialsClass]} data-page-field="footer.socials">{t('footer.socials')}</div>
           <div class="div-block-186">
             <a href="https://www.instagram.com/stasiosdesign/" target="_blank" class="menu-text">Instagram<br></a>
-            <a href="https://www.linkedin.com/in/anastasios-anastasiou-32a1a5195/" target="_blank" class="menu-text">Linkedin<br></a>
+            <a href="https://www.linkedin.com/in/stas-anastasiou-32a1a5195/" target="_blank" class="menu-text">LinkedIn<br></a>
             <a href={mailto} class="menu-text">Email<br></a>
-            <a href="https://www.behance.net/anastaianastas" class="menu-text">Behance</a>
+            <a href="https://www.behance.net/anastaianastas" target="_blank" class="menu-text">Behance</a>
             <div class="code-embed-menu w-embed">
 
             </div>

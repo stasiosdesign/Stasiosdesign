@@ -1,7 +1,7 @@
 # Stasios Design Website: instructions for Claude
 
 stasiosdesign.com, the user's own company site. Astro 7, migrated from a Webflow export. Universal rules (naming, assets, git, safety): the workspace `CLAUDE.md`.
-GitHub: `stasiosdesign/Stasiosdesign`. Two branches: `main` is **production** (every push deploys https://stasiosdesign.vercel.app) and `staging` is the permanent **staging** branch (every push deploys https://stasiosdesign-staging.vercel.app, built from the staging dataset, never indexed). Work locally, push to `staging` for an online preview, and merge `staging` into `main` only when the user approves a production deployment; never delete `staging`, never force-push. The README documents the architecture (Barba page lifecycle, Webflow runtime, features): read it before touching scripts.
+GitHub: `stasiosdesign/Stasiosdesign`. Two branches: `main` is **production** (every push deploys https://stasiosdesign.vercel.app) and `staging` is the permanent **staging** branch (every push deploys https://stasiosdesign-staging.vercel.app, built from the staging dataset, never indexed). Work locally, push to `staging` for an online preview, and merge `staging` into `main` only when the user approves a production deployment; never delete `staging`, never force-push. The README documents the architecture (page lifecycle and transitions, Webflow runtime, features, SEO): read it before touching scripts.
 
 This repository is also **the development environment for the shared CMS**: its Studio (`studio/`) runs the shared package's local source, so CMS changes are made and previewed from here (see "The CMS" below).
 
@@ -13,7 +13,7 @@ This repository is also **the development environment for the shared CMS**: its 
 
 - `src/pages/` one `.astro` per URL; `src/layouts/Layout.astro` the shell; `src/components/`, `src/styles/`, `src/scripts/` (`app.js` owns the lifecycle; behaviours are modules in `scripts/features/`).
 - `src/vendor/webflow-runtime.js`, `src/data/webflow-interactions.json`: Webflow's runtime and exported interactions. Vendor/exported: do not hand-edit.
-- Libraries are pinned to the versions the site was built against (GSAP 3.12.2, Lenis 1.0.33, jQuery 3.5.1...). Do not upgrade casually.
+- Libraries are pinned to the versions the site was built against (GSAP 3.12.2, Lenis 1.0.33, jQuery 3.5.1...); Barba is gone (Nov 2026): every navigation is a real page load. Do not upgrade casually.
 - `studio/`: the Sanity Studio, its own app with its own `package.json` (below).
 
 ## Assets

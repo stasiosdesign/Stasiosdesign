@@ -1,31 +1,29 @@
 ---
 /**
  * The document every page shares: <head>, fonts, global CSS, the persistent
- * shell (tablet nav, side menu, loader, cursor labels), the Barba container
+ * shell (tablet nav, side menu, loader, cursor labels), the content wrapper
  * that the page's content renders into, and the one client script.
  *
- * Barba swaps only the container between pages, so everything else here is
- * created once per visit and kept alive across navigations.
+ * Every navigation is a real page load; the browser animates the change
+ * between pages (site.css, "Page transitions").
  */
 import '../styles/normalize.css';
 import '../styles/webflow.css';
 import '../styles/site.css';
-import webfontLoaderUrl from 'webfontloader/webfontloader.js?url';
 import TabletNav from '../components/TabletNav.astro';
 import SideMenu from '../components/SideMenu.astro';
 import GlobalElements from '../components/GlobalElements.astro';
 import { pageDoc } from '../cms/content';
+import { NOT_FOUND, SITE_NAME, graph, seoFor } from '../lib/seo';
 
 interface Props {
   /** <title> */
   title: string;
-  /** og:title and twitter:title; defaults to the title. */
-  ogTitle?: string;
   /** Webflow page id. The IX2 interaction engine scopes its element targets to it. */
   pageId: string;
   /** Page-level styling hangs off the body class (body-2, body-8, body-9 ...). */
   bodyClass?: string;
-  /** The Barba container's class; the contact page uses a different one. */
+  /** The content wrapper's class; the contact page uses a different one. */
   containerClass?: string;
   /** Render the persistent shell. Only the 404 page goes without it. */
   shell?: boolean;
@@ -34,13 +32,12 @@ interface Props {
   startLabel?: string;
   viewLabelClass?: string;
   lottieId?: string;
-  /** The Sanity document the page shows (src/cms/content.ts, pageDoc): its ID and, for a case study, its type. Named on the Barba container for the Visual editor. */
+  /** The Sanity document the page shows (src/cms/content.ts, pageDoc): its ID and, for a case study, its type. Named on the content wrapper for the Visual editor. */
   doc?: { id: string; type?: string };
 }
 
 const {
   title,
-  ogTitle = title,
   pageId,
   bodyClass,
   containerClass,
@@ -55,47 +52,81 @@ const docAttrs = doc ? pageDoc(doc.id, doc.type) : {};
 // Staging (every Vercel deployment but main's) is never indexed: it is built
 // from the staging dataset, for review only (astro.config.mjs)
 const staging = __DEPLOYMENT__ !== 'production';
+
+// Search and sharing (src/lib/seo.ts). Canonical addresses are the site's
+// domain (astro.config.mjs, site). Shared images are absolute, so they come
+// from wherever production is served: until the domain moves from Webflow,
+// that is the Vercel address (VERCEL_PROJECT_PRODUCTION_URL).
+const seo = seoFor(Astro.url.pathname);
+// The 404 page has no address of its own to name.
+const notFound = seo === NOT_FOUND;
+const origin = String(Astro.site ?? 'https://www.stasiosdesign.com').replace(/\/$/, '');
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '');
+const canonical = origin + (seo.canonical ?? (path || '/'));
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const imageUrl = `${host ? `https://${host}` : origin}/assets/images/${seo.image}`;
+const robots = staging || seo.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+const schema = JSON.stringify(graph(seo, origin, canonical, title));
 ---
 
 <!DOCTYPE html>
-<html data-wf-page={pageId} data-wf-site="65df193093f48b20c5d503c7" lang="en">
+<html data-wf-page={pageId} data-wf-site="65df193093f48b20c5d503c7" lang="en-GB">
 <head>
   <meta charset="utf-8">
   <title>{title}</title>
-  <meta content={ogTitle} property="og:title">
-  <meta content={ogTitle} name="twitter:title">
+  <meta name="description" content={seo.description}>
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  {staging && <meta name="robots" content="noindex, nofollow">}
+  <meta name="robots" content={robots}>
+  {!notFound && <link rel="canonical" href={canonical}>}
+  <meta property="og:site_name" content={SITE_NAME}>
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:type" content="website">
+  {!notFound && <meta property="og:url" content={canonical}>}
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={seo.description}>
+  <meta property="og:image" content={imageUrl}>
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content={seo.imageAlt}>
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content={title}>
+  <meta name="twitter:description" content={seo.description}>
+  <meta name="twitter:image" content={imageUrl}>
+  <meta name="twitter:image:alt" content={seo.imageAlt}>
+  <meta name="theme-color" content="#000000">
+  <script type="application/ld+json" set:html={schema} />
   <meta content="NLpKZPffNHpax_EZYGjJWls2rFaEWDug4M7Ip3ZYEdI" name="google-site-verification">
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin="anonymous">
-  {/* Fonts load synchronously in the head: the WebFont loader marks <html> as
-      `wf-loading`, which the stylesheet uses to hide the page until the faces
-      are ready. Montserrat comes from Google Fonts, urbane and mixta-pro from
-      the Adobe Fonts kit. */}
-  <script is:inline src={webfontLoaderUrl}></script>
-  <script is:inline>WebFont.load({  google: {    families: ["Montserrat:300,400,500"]  }});</script>
+  {/* The site's typefaces, urbane (and mixta-pro for the italic accents), from
+      the Adobe Fonts kit. It loads synchronously in the head and marks <html>
+      as `wf-loading` until the faces are in, which the stylesheet uses to hide
+      the text until then. */}
+  <link href="https://use.typekit.net" rel="preconnect" crossorigin="anonymous">
   <script is:inline src="https://use.typekit.net/vhm2hbv.js"></script>
   <script is:inline>try{Typekit.load();}catch(e){}</script>
   {/* Marks <html> as `w-mod-js` (and `w-mod-touch`) before first paint; the
       interaction pre-states in the stylesheet key off it. */}
   <script is:inline>!function(o,c){var n=c.documentElement,t=" w-mod-";n.className+=t+"js",("ontouchstart"in o||o.DocumentTouch&&c instanceof DocumentTouch)&&(n.className+=t+"touch")}(window,document);</script>
-  <link href="/assets/icons/favicon.png" rel="shortcut icon" type="image/x-icon">
+  {/* The first-visit loader plays once per visit (src/scripts/transition.js):
+      every later page is marked before its first paint, so it never shows. */}
+  <script is:inline>try{if(sessionStorage.getItem("stasiosdesign:intro-played"))document.documentElement.classList.add("intro-done")}catch(e){}</script>
+  {/* The page transition (site.css) waits for the page's content, not just its
+      first bytes, so the page that slides in is never half-drawn. */}
+  <link rel="expect" href="#page-end" blocking="render">  <link href="/assets/icons/favicon.png" rel="shortcut icon" type="image/x-icon">
   <link href="/assets/icons/webclip.png" rel="apple-touch-icon">
 </head>
-<body class={bodyClass} data-barba="wrapper">
+<body class={bodyClass}>
   {shell && (
     <Fragment>
-      {/* The home page's first-load intro: IX2 shows it and fades it out. Inert elsewhere. */}
-      <div data-w-id="e3c5ff61-7250-9699-0310-b36b2f157cfa" class="cover"></div>
       <TabletNav />
       <SideMenu />
       <GlobalElements viewLabel={viewLabel} startLabel={startLabel} viewLabelClass={viewLabelClass} lottieId={lottieId} />
     </Fragment>
   )}
-  <div data-transition-wrap class="page-transition"><div data-transition-dark class="page-transition__dark"></div></div><div class={containerClass} data-barba="container" {...docAttrs}>
+  <div class={containerClass} data-page-root {...docAttrs}>
 <slot />
   </div>
+  <div id="page-end" hidden></div>
   <script src="../scripts/main.js"></script>
   {/* The Studio's Visual editor frames the site: only then, its click-to-edit
       layer and live drafts (src/cms/live-preview.ts), loaded on demand so

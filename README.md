@@ -7,7 +7,7 @@ code underneath is now a native Astro project.
 ```
 src/
   pages/            one .astro file per URL: index, work, lets-talk, about, the case studies, 404
-  layouts/Layout.astro   <head>, fonts, global CSS, the persistent shell, the Barba container, the client script
+  layouts/Layout.astro   <head>, fonts, global CSS, the shell, the content wrapper, SEO tags, the client script
   components/       TabletNav, SideMenu, GlobalElements (loader + cursor labels), Footer
   styles/           normalize.css, webflow.css, site.css - the site's stylesheet, unchanged
   scripts/          the client code, as ES modules (see "How a page comes to life")
@@ -56,57 +56,81 @@ The success and error states are the ones Webflow showed.
 
 ### Fonts
 
-The display faces (`urbane`, `mixta-pro`) come from the Adobe Fonts kit
+The site is set in `urbane`, with `mixta-pro` italic for its accent words ("*website*"), both from the Adobe Fonts kit
 `https://use.typekit.net/vhm2hbv.js`, which serves them per domain: the production domain must be
-listed in that web project. Montserrat comes from Google Fonts through the WebFont loader, which
-also hides the page (`wf-loading`) until the faces are in.
+listed in that web project. The kit marks `<html>` as `wf-loading` until the faces are in, and the
+stylesheet hides text until then. (Montserrat, Arial and the never-loaded "Groteskly Yours Okta Neue", which showed as Times,
+were replaced by urbane in Nov 2026.)
 
 ## How a page comes to life
 
-Navigation is AJAX-based via Barba.js: `<body>` is the wrapper and each page's container
-(`.body-container`, or `.body-container-contact` on Let's Talk) is swapped in with Osmo's
-overlapping parallax transition. Everything outside the container - the tablet nav, the side menu,
-the loader, the cursor labels - is created once and lives for the whole visit.
+Every navigation is a real page load (Nov 2026). The site used to swap pages with Barba, which
+replaced only the page's container: Webflow's runtime (forms, Lottie, link states), each page's own
+CSS and the title and meta tags never ran for the page that came in, and one error during a swap
+left every link dead. Now the browser loads each page in full and animates the change itself with
+a cross-document View Transition (`site.css`, "Page transitions"): the same overlapping parallax
+as before, the incoming page sliding up over the outgoing one as it moves up a quarter and darkens,
+over 0.7s. A page is prefetched as soon as the pointer reaches a link to it
+(`features/prefetch.js`), so the transition usually starts at once. Chrome, Edge and Safari 18 animate it; Firefox changes page without it. Reduced motion
+turns it off. `<link rel="expect" href="#page-end" blocking="render">` in the layout makes the
+transition wait for the page's content, so the page sliding in is never half-drawn.
 
-`src/scripts/app.js` owns the lifecycle; every page goes through the same phases whether it was
-loaded directly, reached through a link, or reached with the browser's back/forward buttons:
-
-| Phase | When | What happens |
-| --- | --- | --- |
-| **boot** | once per document | Lenis, the shell features (side menu, scroll lock, magnetic cursor), Barba. |
-| **mount** | the container is in the DOM, possibly still off-screen | the page's shell state is applied (body class, cursor labels, current links), Webflow's interactions are started for this page, and every feature's `mount()` runs inside a GSAP context. |
-| **ready** | the container is in normal flow at the top of the viewport | work that needs real layout runs (ScrollTriggers), then Webflow's page-load interactions fire. |
-| **unmount** | the container has left the document | feature cleanups run and the GSAP context is killed, which takes every tween and ScrollTrigger the page created with it. |
+`src/scripts/app.js` boots each page once: Lenis, the shell features (the menu, the magnetic
+cursor, the menu button's show/hide, prefetching), Webflow's interactions, every page feature, then the work that needs
+real layout (scroll triggers). One feature failing never stops the others.
 
 The site's behaviours are **features** in `src/scripts/features/` with a `mount(container, page)`
-contract: they only look inside the container they are given, register layout-dependent work with
-`page.onReady()`, and return a cleanup function for anything that is not GSAP. Shell features
-mount once and expose `pageWillChange()` to put the shell back to rest before a swap.
+contract: they look inside the page's content and register layout-dependent work with
+`page.onReady()`. Shell features mount once per page with `mount()`. Timelines give both ends of
+every animation (`fromTo`): a page can start while the fonts are still loading, when text is
+hidden, and an end state read from the page would leave it invisible.
 
 `src/scripts/webflow.js` treats Webflow as a component with two halves. The runtime
-(`src/vendor/webflow-runtime.js`) is vendor code that binds delegated handlers once at DOM ready.
-Its interaction engine, IX2, is page-scoped - element targets are `<pageId>|<elementId>`, resolved
-against `<html data-wf-page>` - so every mount sets that attribute and re-initialises IX2 from the
-exported data, exactly what Webflow's own runtime did at the end of a full page load. The
-per-page pre-states IX2 needs before it starts are the `<style is:global>` block at the bottom of
-each page.
+(`src/vendor/webflow-runtime.js`) is vendor code that binds its handlers at DOM ready. Its
+interaction engine, IX2, is page-scoped - element targets are `<pageId>|<elementId>`, resolved
+against `<html data-wf-page>` - and is initialised once per page from the exported data, as
+Webflow's own runtime did. The per-page pre-states IX2 needs before it starts are the
+`<style is:global>` block at the bottom of each page.
 
-`src/scripts/transition.js` knows nothing of the above: it pins, swaps and unpins containers and
-plays the first-load loader (the Lottie wipe).
+`src/scripts/transition.js` plays the loader (the Lottie wipe) on the first page of a visit only:
+an inline script in the layout marks every later page `intro-done` before its first paint, so the
+loader never shows there.
+
+## Search and sharing
+
+`src/lib/seo.ts` holds each page's description, Open Graph image and whether it is indexed, and
+builds its structured data (schema.org JSON-LD: the site, Stasios Design as a professional service,
+Stas, the page, its breadcrumbs and what it shows). `Layout.astro` writes them into `<head>` with
+the canonical address (the site's domain, `site` in `astro.config.mjs`), Open Graph and Twitter
+tags. The About placeholder and the two duplicate case studies are `noindex` (the duplicates name
+their originals as canonical) and stay out of the sitemap.
+
+The Open Graph images (`public/assets/images/og-*.jpg`, 1200 x 630) are drawn by
+`scripts/og-images`: change a card in `template.html`, then, with `npm run dev` running, run
+`node scripts/og-images/render.mjs` (it uses an installed Edge or Chrome). Shared images are
+absolute and come from the production deployment's own address
+(`VERCEL_PROJECT_PRODUCTION_URL`), so they work before the domain moves from Webflow.
 
 ## Things to know
 
 - The libraries are pinned to the versions the site was built against: GSAP 3.12.2, Lenis 1.0.33
-  (`@studio-freight/lenis`), SplitType 0.3.4, Barba 2.10.3, jQuery 3.5.1 (for the Webflow
-  runtime), WebFont loader 1.6.26.
+  (`@studio-freight/lenis`), SplitType 0.3.4, jQuery 3.5.1 (for the Webflow runtime).
 - `about`, `hawkstone-developments` and `mikhail-riches-copy` are published but unlinked, as on
   the live site. `about` is a "Page coming soon" placeholder, which is why the menu's About item
   points at `/work`; the other two are duplicates of the CSJ Architects and Mikhail Riches case
   studies. `mikhail-riches-copy.astro` renders `mikhail-riches.astro` under its own Webflow page
   id rather than duplicating the markup.
-- The home page's `og:title` is still the Webflow template's ("Business - Webflow HTML website
-  template"). It is content, so it was left for you to change in `src/pages/index.astro`.
-- The 404 page renders blank, as the live one does.
+- Pages have no entrance animations: content is visible as soon as the page is (Nov 2026).
+  Webflow's page-load entrances (the Home and tablet heroes, the case-study heroes, the Let's
+  Talk heading, the menu button's fade-in) are left out of what IX2 is given
+  (`ENTRANCE_ACTION_LISTS` in `src/scripts/webflow.js`), and their hidden starting states are
+  gone from the markup. The loader, the page transition and every scroll, hover and click
+  interaction are unchanged.
+- The menu (`features/menu.js`): Webflow's interactions open and close it; the feature pauses
+  Lenis while it is open (the page never moves, so sticky elements stay put) and closes it on a
+  click outside it or Escape.
+- No scrollbar shows anywhere (`site.css`); scrolling works as before.
+- The 404 page has the nav, a short message and a link home, in the About placeholder's layout.
 
 ## The Studio (`studio/`)
 

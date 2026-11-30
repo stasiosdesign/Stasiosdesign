@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<!--
+  The Open Graph card every page shares, 1200 x 630. render.mjs opens it once per
+  page (?page=<name>, the CARDS below) and screenshots it. The fonts are the site's
+  Adobe Fonts kit, which serves localhost; the images come from the dev server.
+-->
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <script src="https://use.typekit.net/vhm2hbv.js"></script>
+  <script>try { Typekit.load({ active: () => document.documentElement.classList.add('fonts-ready') }); } catch (e) {}</script>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      background: #000;
+      color: #fff;
+      font-family: urbane, sans-serif;
+      display: flex;
+      padding: 56px 64px;
+      gap: 56px;
+    }
+    .text { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .top { display: flex; align-items: center; justify-content: space-between; }
+    .mark { width: 44px; height: 44px; }
+    .brand { font-weight: 300; font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase; color: #dadada; }
+    h1 {
+      font-weight: 200;
+      font-size: 124px;
+      line-height: 0.92;
+      letter-spacing: -0.045em;
+    }
+    h1 em { font-family: mixta-pro, serif; font-style: italic; font-weight: 300; letter-spacing: -0.02em; }
+    .with-image h1 { font-size: 96px; }
+    .lead {
+      margin-top: 26px;
+      max-width: 560px;
+      font-weight: 300;
+      font-size: 24px;
+      line-height: 1.3;
+      color: #a0a0a0;
+    }
+    .bottom {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 22px;
+      border-top: 1px solid #262626;
+      font-size: 17px;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #dadada;
+    }
+    .image {
+      width: 430px;
+      flex: none;
+      border-radius: 18px;
+      background: #f3f3f3 center / cover no-repeat;
+    }
+  </style>
+</head>
+<body>
+  <div class="text">
+    <div class="top">
+      <img class="mark" id="mark" alt="">
+      <span class="brand">Stasios Design</span>
+    </div>
+    <div>
+      <h1 id="title"></h1>
+      <p class="lead" id="lead"></p>
+    </div>
+    <div class="bottom"><span>stasiosdesign.com</span><span id="tag"></span></div>
+  </div>
+  <script>
+    const CARDS = {
+      home: { title: 'creative<br><em>website</em><br>designer', lead: 'Standout websites that turn visitors into clients.', tag: 'Design & development', image: 'Profile-Pic-Budapest-Square-Low-Res_1.avif' },
+      work: { title: 'My<br><em>work</em>', lead: 'Websites for architecture practices and growing brands, from first sketch to launch.', tag: 'Selected projects', image: 'Work-Showcase--Frame_1.avif' },
+      'lets-talk': { title: 'Let’s<br><em>talk</em>', lead: 'A free quote and an audit of your current site, or book a call.', tag: 'Free quote & audit', image: 'Business-Card_1.avif' },
+      'csj-architects': { title: 'CSJ<br><em>Architects</em>', lead: 'A concept redesign for Caruso St John Architects.', tag: 'Website design · 2025', image: 'CSJ-Iphone_1.avif' },
+      'mikhail-riches': { title: 'Mikhail<br><em>Riches</em>', lead: 'A digital presence for sustainable architecture.', tag: 'Website design · 2025', image: 'MK-Iphone_1.avif' },
+      'architectural-works': { title: 'Architectural<br><em>Works</em>', lead: 'University and professional architecture projects.', tag: 'Architecture · 2020–23', image: 'TOD-Isometric-mid_res_1.avif' },
+    };
+    const assets = `http://localhost:${new URLSearchParams(location.search).get("assets") || 4321}/assets`;
+    document.getElementById("mark").src = `${assets}/logos/Logo-%CF%83-white-%CF%83-SVG.svg`;
+    const card = CARDS[new URLSearchParams(location.search).get('page')] || CARDS.home;
+    document.getElementById('title').innerHTML = card.title;
+    document.getElementById('lead').textContent = card.lead;
+    document.getElementById('tag').textContent = card.tag;
+    if (card.image) {
+      document.body.classList.add('with-image');
+      const image = document.createElement('div');
+      image.className = 'image';
+      image.style.backgroundImage = `url(${assets}/images/${card.image})`;
+      document.body.append(image);
+    }
+  </script>
+</body>
+</html>

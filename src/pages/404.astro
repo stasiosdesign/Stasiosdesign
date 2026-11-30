@@ -1,6 +1,48 @@
 ---
-// The live site's 404 page is blank: just the shell-less document.
+// Not found: the site's nav, a short message and a way back, laid out like
+// the About placeholder (its section and centred block), so a broken or old
+// link never lands on a blank page.
 import Layout from '../layouts/Layout.astro';
 ---
 
-<Layout title="Not Found" pageId="65df193093f48b20c5d503f9" shell={false} />
+<Layout title="Stasiosdesign - Page not found" pageId="65df193093f48b20c5d503f9" bodyClass="body-10" containerClass="body-container">
+  <section class="section">
+    <div class="nav-black">
+      <a href="/" class="nav-text-home-black">HOME</a>
+      <a href="/work" class="nav-text-work-black">WORK</a>
+      <a href="/work" class="nav-text-about-black">ABOUT</a>
+      <a href="/lets-talk" class="nav-text-chat-black">TALK</a>
+    </div>
+    <div class="div-block-211">
+      <div class="text-block-85">Page not found</div>
+      <p class="not-found-text">The page you’re looking for doesn’t exist or has moved.</p>
+      <a href="/" class="not-found-link">[Back to home]</a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .not-found-text {
+    margin: 12px 0 0;
+    font-family: urbane, sans-serif;
+    font-size: 14px;
+    text-align: center;
+    color: var(--black);
+    opacity: 0.6;
+  }
+
+  .not-found-link {
+    margin-top: 24px;
+    font-family: urbane, sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--black);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 0.2s ease;
+  }
+
+  .not-found-link:hover {
+    opacity: 0.6;
+  }
+</style>

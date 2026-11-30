@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import { getDocument, reader } from '../cms/content';
 import * as D from '../cms/defaults';
+import { telHref } from '../lib/phone';
 
 // The page's words come from its Sanity document (studio/schemaTypes/pages/others.ts), each element
 // falling back to its own (src/cms/defaults.ts); the email and phone links follow them
@@ -9,12 +10,11 @@ const { t } = reader(await getDocument('letsTalkPage'), D.letsTalkPage);
 const email = t('contact.email');
 const phone = t('contact.phone');
 const mailto = `mailto:${email}?subject=Hi%20Stas%2C%20I%20need%20a%20website`;
-const tel = `tel:${phone.replace(/\s+/g, '')}`;
+const tel = telHref(phone);
 ---
 
 <Layout
-  title="Stasiosdesign - Lets Talk"
-  ogTitle="Stasiosdesign -  Lets Talk"
+  title="Stasiosdesign - Let’s Talk"
   pageId="65df193093f48b20c5d503fc"
   bodyClass="body"
   containerClass="body-container-contact"
@@ -30,7 +30,7 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
     </div>
   </div>
   <div class="c-heading">
-    <div data-w-id="0fd1091f-6292-d5aa-edf7-4e4c93ed1244" class="contact-l">lETS</div>
+    <div data-w-id="0fd1091f-6292-d5aa-edf7-4e4c93ed1244" class="contact-l">LET’S</div>
     <div data-w-id="0fd1091f-6292-d5aa-edf7-4e4c93ed1246" class="contact-r">TALK</div>
   </div>
   <a href={mailto} class="link-block _2 w-inline-block">
@@ -54,11 +54,11 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
           <div class="text-block-79" data-page-field="contact.email">{email}</div>
         </a>
         <div class="_4-container">
-          <a href="https://www.instagram.com/stasiosdesign/" class="letstalk-social w-inline-block">
+          <a href="https://www.instagram.com/stasiosdesign/" target="_blank" class="letstalk-social w-inline-block">
             <div class="div-block-202"></div>
             <div class="text-block-80">Instagram</div>
           </a>
-          <a href="https://www.linkedin.com/in/anastasios-anastasiou-32a1a5195/" class="letstalk-social w-inline-block">
+          <a href="https://www.linkedin.com/in/stas-anastasiou-32a1a5195/" target="_blank" class="letstalk-social w-inline-block">
             <div class="div-block-202 linkedin"></div>
             <div class="text-block-80">LinkedIn</div>
           </a>
@@ -76,7 +76,7 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
             </div>
           </div>
           <div class="div-block-201">
-            <a data-w-id="01474899-b633-8144-2494-dac990b3ce6f" href="https://calendly.com/stas-stasiosdesign/30min" class="button-1 lets_ylakpage w-inline-block">
+            <a data-w-id="01474899-b633-8144-2494-dac990b3ce6f" href="https://calendly.com/stas-stasiosdesign/30min" target="_blank" class="button-1 lets_ylakpage w-inline-block">
               <div class="button-1-text lets-talksection" data-page-field="contact.bookButton">{t('contact.bookButton', 'BOOK A CALL')}</div>
               <div data-w-id="01474899-b633-8144-2494-dac990b3ce72" class="button-1-hover-block"></div>
             </a>
@@ -94,7 +94,7 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
                 <a data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb3278" href="https://www.instagram.com/stasiosdesign/" target="_blank" class="share-parent-insta w-inline-block">
                   <div class="b_card-icon insta"></div>
                 </a>
-                <a data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb327a" href="https://www.linkedin.com/in/anastasios-anastasiou-32a1a5195/" target="_blank" class="share-parent-linkedin w-inline-block">
+                <a data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb327a" href="https://www.linkedin.com/in/stas-anastasiou-32a1a5195/" target="_blank" class="share-parent-linkedin w-inline-block">
                   <div class="b_card-icon linkedin"></div>
                 </a>
                 <a data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb327c" href="https://www.behance.net/anastaianastas" target="_blank" class="share-parent-behnace w-inline-block">
@@ -172,7 +172,7 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
                     <div class="w-form-formradioinput w-form-formradioinput--inputType-custom radio-pages-button w-radio-input"></div><input type="radio" name="Pages" id="10" data-name="Pages" style="opacity:0;position:absolute;z-index:-1" value="10+"><span style="color:rgb(0,0,0)" class="radio-pages-label w-form-label" for="10">10+</span>
                   </label></div>
               </div>
-              <div class="fm-last-project_info"><label for="Project-info-2" class="field-label">Info about your project</label><textarea id="Project-info-2" name="Project-info-2" maxlength="5000" data-name="Project Info 2" placeholder="Info about your project" class="textarea w-input"></textarea></div><input type="submit" data-wait="Please wait..." class="submit-button w-button" value="Get free quote">
+              <div class="fm-last-project_info"><label for="Project-info-2" class="field-label">Info about your project</label><textarea id="Project-info-2" name="Project-info-2" maxlength="5000" data-name="Project Info 2" placeholder="Info about your project" class="textarea w-input"></textarea></div><input type="submit" data-wait="Please wait..." class="submit-button w-button" value="Get a free quote">
             </form>
             <div class="success-message w-form-done">
               <div class="div-block-208">
@@ -199,5 +199,5 @@ const tel = `tel:${phone.replace(/\s+/g, '')}`;
 
 {/* Webflow interaction pre-states for this page's elements, applied until IX2 takes over. */}
 <style is:global>
-@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id="0fd1091f-6292-d5aa-edf7-4e4c93ed1244"] {-webkit-transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0fd1091f-6292-d5aa-edf7-4e4c93ed1246"] {-webkit-transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 115%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="e27fbe97-9b92-998b-b3c3-3788bd5ecb1a"] {-webkit-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0, 100%, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb3278"] {-webkit-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb327a"] {-webkit-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb327c"] {-webkit-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="75fe3578-d623-d25b-6e83-5ec67abefd99"] {-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="474a0cc6-3984-7f4a-10fd-bee386d39f1d"] {display:none;}html.w-mod-js:not(.w-mod-ix) [data-w-id="01474899-b633-8144-2494-dac990b3ce72"] {height:0%;}html.w-mod-js:not(.w-mod-ix) [data-w-id="01474899-b633-8144-2494-dac990b3ce6f"] {border-color:rgb(255,255,255);}}
+@media (min-width:992px) {html.w-mod-js:not(.w-mod-ix) [data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb3278"] {-webkit-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb327a"] {-webkit-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="0ce50690-0bd4-2b48-e693-c237f5fb327c"] {-webkit-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(0vh, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="75fe3578-d623-d25b-6e83-5ec67abefd99"] {-webkit-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-moz-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);-ms-transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);transform:translate3d(0, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0deg) skew(0, 0);}html.w-mod-js:not(.w-mod-ix) [data-w-id="474a0cc6-3984-7f4a-10fd-bee386d39f1d"] {display:none;}html.w-mod-js:not(.w-mod-ix) [data-w-id="01474899-b633-8144-2494-dac990b3ce72"] {height:0%;}html.w-mod-js:not(.w-mod-ix) [data-w-id="01474899-b633-8144-2494-dac990b3ce6f"] {border-color:rgb(255,255,255);}}
 </style>

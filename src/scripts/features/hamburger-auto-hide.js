@@ -5,11 +5,14 @@ export const hamburgerAutoHide = {
   mount() {
     const hamburgerMenu = document.querySelector('#hamburger-menu');
     if (!hamburgerMenu) return;
-    const body = document.body;
 
+    // Hidden from the start, without a transition, so it never flashes on
+    // load; the transition is for showing and hiding it afterwards.
     hamburgerMenu.style.opacity = '0';
     hamburgerMenu.style.transform = 'scale(0)';
-    hamburgerMenu.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+    requestAnimationFrame(() => {
+      hamburgerMenu.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+    });
 
     let isMenuVisible = false;
     let pending = 0;
@@ -24,7 +27,8 @@ export const hamburgerAutoHide = {
       hamburgerMenu.style.transform = 'scale(0)';
       isMenuVisible = false;
     }
-    function isScrollDisabled() { return body.style.overflow === 'hidden'; }
+    // While the menu is open (menu.js) the button is its close button: it stays.
+    function isScrollDisabled() { return document.documentElement.classList.contains('menu-open'); }
 
     function update() {
       pending = 0;
@@ -45,10 +49,5 @@ export const hamburgerAutoHide = {
     hamburgerMenu.addEventListener('click', () => {
       if (isMenuVisible && isScrollDisabled()) showMenu();
     });
-
-    return {
-      // A new page starts at the top.
-      pageWillChange: hideMenu,
-    };
   },
 };

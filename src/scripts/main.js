@@ -1,6 +1,5 @@
-// Client entry point, loaded once by the layout. Barba keeps the document
-// alive between pages, so this module graph is evaluated exactly once and
-// app.js owns everything that happens after that.
+// Client entry point, loaded by the layout on every page: each navigation is a
+// full page load, and app.js boots the page.
 import { boot } from './app.js';
 
 boot();

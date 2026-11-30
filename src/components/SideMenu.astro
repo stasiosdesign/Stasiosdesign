@@ -2,8 +2,8 @@
 /**
  * The full-screen menu and the floating hamburger button that opens it.
  * Opening and closing is a Webflow interaction on the `data-w-id` elements;
- * the scroll lock is the site's own delegated `[scroll="both"]` handler.
- * Part of the persistent shell.
+ * src/scripts/features/menu.js pauses scrolling while it is open and closes
+ * it on a click outside or Escape.
  */
 import { currentPage } from '../lib/current-page';
 
@@ -15,12 +15,12 @@ const items = [
   { href: '/work', label: 'Work', id: 'd06fb79b-24e9-62ce-75e7-368a124a90d1', className: 'menu-buttons' },
   // The About page is a placeholder, so its menu item points at Work.
   { href: '/work', label: 'About', id: 'd06fb79b-24e9-62ce-75e7-368a124a90d4', className: 'menu-buttons' },
-  { href: '/lets-talk', label: 'Lets Talk', id: 'd06fb79b-24e9-62ce-75e7-368a124a90d7', className: 'menu-buttons letstalk' },
+  { href: '/lets-talk', label: 'Let’s Talk', id: 'd06fb79b-24e9-62ce-75e7-368a124a90d7', className: 'menu-buttons letstalk' },
 ];
 ---
 
 <div class="side-menu">
-    <a id="hamburger-menu" scroll="both" data-w-id="d06fb79b-24e9-62ce-75e7-368a124a90c3" href="#" class="hamburger-menu w-inline-block">
+    <a id="hamburger-menu" aria-label="Menu" data-w-id="d06fb79b-24e9-62ce-75e7-368a124a90c3" href="#" class="hamburger-menu w-inline-block">
       <div class="hamburger-menu-lines">
         <div class="hamburger-menu-line-top"></div>
         <div class="hamburger-menu-line-bottom"></div>
@@ -44,7 +44,7 @@ const items = [
           <div class="text-block-69">SOCIALS</div>
           <div class="div-block-186">
             <a href="https://www.instagram.com/stasiosdesign/" target="_blank" class="menu-text">Instagram<br></a>
-            <a href="https://www.linkedin.com/in/anastasios-anastasiou-32a1a5195/" target="_blank" class="menu-text">Linkedin<br></a>
+            <a href="https://www.linkedin.com/in/stas-anastasiou-32a1a5195/" target="_blank" class="menu-text">LinkedIn<br></a>
             <a href="mailto:stas@stasiosdesign.com?subject=Hi%20Stas%2C%20I%20need%20a%20Website" class="menu-text">Email<br></a>
             <a href="https://www.behance.net/anastaianastas" target="_blank" class="menu-text">Behance</a>
             <div class="code-embed-menu w-embed">

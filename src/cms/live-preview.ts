@@ -7,15 +7,13 @@
      (enableLiveMode): the Studio runs the queries with the editor's own
      login, drafts included, and sends every change as it is typed, so no
      token reaches the browser and the site can stay fully static;
-   - writes those drafts into the elements that show them, and again
-     whenever Barba brings a page in.
+   - writes those drafts into the elements that show them.
 
    What it reads from the page (content.ts): each element naming a field
    (data-page-field="hero.line1", in data-page-format: format.ts) inside an
    element naming its document (data-page-doc, data-page-type). A field a
    draft leaves empty keeps the page's own words. The same approach as
    Tomrow Studios' src/sanity/live-preview.ts. */
-import barba from '@barba/core';
 import { createClient } from '@sanity/client';
 import { createQueryStore } from '@sanity/core-loader';
 import { createDataAttribute, enableVisualEditing } from '@sanity/visual-editing-standalone';
@@ -60,7 +58,7 @@ function renderDoc(ref: Ref, doc: Doc) {
 }
 
 // One live query per document, made the first time a page shows it; its
-// latest draft is drawn in on arrival and again on every page Barba brings in
+// latest draft is drawn in as it arrives
 const { createFetcherStore, enableLiveMode } = createQueryStore({ client, ssr: false });
 const live = new Map<string, { ref: Ref; latest?: Doc }>();
 
@@ -86,9 +84,9 @@ function update() {
   });
 }
 
-// The Studio's address bar follows the page: every page Barba brings in is
-// reported, and a page the Studio asks for is opened through Barba, keeping
-// its transitions. Same-page moves are ignored.
+// The Studio's address bar follows the page: each page reports itself as it
+// loads, and a page the Studio asks for is loaded like any link (with the
+// site's page transition). Same-page moves are ignored.
 const samePage = (url: string) => new URL(url, location.href).pathname === location.pathname;
 enableVisualEditing({
   zIndex: 10000, // above the site's own layers
@@ -96,20 +94,18 @@ enableVisualEditing({
     subscribe: (navigate) => {
       const report = () => navigate({ type: 'replace', url: `${location.pathname}${location.search}${location.hash}` });
       report();
-      barba.hooks.after(report);
       window.addEventListener('popstate', report);
       return () => window.removeEventListener('popstate', report);
     },
     update: (change) => {
       if (change.type === 'pop') return history.back();
       if (samePage(change.url)) return;
-      barba.go(change.url);
+      location.assign(change.url);
     },
   },
 });
 enableLiveMode({ client });
 update();
-barba.hooks.after(update);
 
 // Opening a section in the Studio's side panel scrolls the page to it: the
 // Studio posts the section's field name (SHOW_SECTION_MESSAGE in

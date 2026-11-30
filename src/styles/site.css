@@ -65,7 +65,7 @@
 
 body {
   color: var(--white);
-  font-family: Montserrat, sans-serif;
+  font-family: urbane, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 28px;
@@ -122,7 +122,7 @@ h6 {
 p {
   color: var(--black);
   margin-bottom: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 12px;
   font-weight: 400;
 }
@@ -247,53 +247,6 @@ figcaption {
   display: none;
 }
 
-.status-message {
-  color: #fff;
-  text-align: center;
-  background-color: #202020;
-  padding: 9px 30px;
-  font-size: 14px;
-  line-height: 26px;
-}
-
-.status-message.cc-error-message {
-  background-color: #db4b68;
-}
-
-.text-field {
-  border: 1px solid #e4e4e4;
-  border-radius: 0;
-  margin-bottom: 18px;
-  padding: 21px 20px;
-  font-size: 14px;
-  line-height: 26px;
-  transition: border-color .4s;
-}
-
-.text-field:hover {
-  border-color: #e3e6eb;
-}
-
-.text-field:active, .text-field:focus {
-  border-color: #43464d;
-}
-
-.text-field::placeholder {
-  color: #32343a66;
-}
-
-.protected-form {
-  flex-direction: column;
-  display: flex;
-}
-
-.protected-wrap {
-  justify-content: center;
-  padding-top: 90px;
-  padding-bottom: 100px;
-  display: flex;
-}
-
 .section-white {
   grid-column-gap: 60px;
   grid-row-gap: 60px;
@@ -359,7 +312,7 @@ figcaption {
 
 .email {
   margin-top: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 1px;
 }
 
@@ -395,7 +348,7 @@ figcaption {
 .nav-text {
   color: #fff;
   margin-left: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 16px;
   font-weight: 300;
   text-decoration: none;
@@ -1313,7 +1266,7 @@ figcaption {
   letter-spacing: -1.5px;
   margin-top: 0;
   margin-bottom: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 48px;
   font-weight: 400;
   line-height: 100%;
@@ -2020,7 +1973,7 @@ figcaption {
   margin-bottom: 0;
   padding-top: 10px;
   padding-bottom: 18px;
-  font-family: mixta-pro, sans-serif;
+  font-family: mixta-pro, serif;
   font-size: 55px;
   font-style: italic;
   font-weight: 300;
@@ -2104,7 +2057,7 @@ figcaption {
   text-align: center;
   justify-content: center;
   align-items: center;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 35px;
   font-weight: 400;
   line-height: 30px;
@@ -2373,7 +2326,7 @@ figcaption {
 .time-frame {
   color: var(--black);
   margin-left: 2px;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 17px;
   font-weight: 300;
   line-height: 100%;
@@ -2396,7 +2349,7 @@ figcaption {
 .card--number {
   color: var(--black);
   margin-top: 23px;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 38px;
   font-weight: 400;
   line-height: 100%;
@@ -2587,7 +2540,7 @@ figcaption {
   margin: 0;
   padding-top: 0;
   padding-left: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
@@ -2623,7 +2576,7 @@ figcaption {
   letter-spacing: -.4px;
   text-transform: none;
   margin-left: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 23px;
   font-weight: 400;
   text-decoration: none;
@@ -2816,7 +2769,7 @@ figcaption {
 
 .text-block-76 {
   color: var(--black);
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 11px;
   font-weight: 300;
   overflow: hidden;
@@ -2934,16 +2887,6 @@ figcaption {
   overflow: visible;
 }
 
-.cover {
-  z-index: 2147483647;
-  background-color: var(--black);
-  width: 100vw;
-  height: 100vh;
-  display: none;
-  position: fixed;
-  inset: 0%;
-}
-
 .bottom-2 {
   z-index: 25;
   grid-column-gap: 1.5px;
@@ -2990,7 +2933,7 @@ figcaption {
   width: auto;
   height: 30px;
   margin-left: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 18px;
   font-weight: 400;
   text-decoration: none;
@@ -3007,7 +2950,7 @@ figcaption {
   align-items: center;
   height: 30px;
   margin-left: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 18px;
   font-weight: 400;
   text-decoration: none;
@@ -3613,7 +3556,7 @@ figcaption {
   margin-bottom: 0;
   padding-left: 0;
   padding-right: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 16px;
   font-weight: 400;
   line-height: 25px;
@@ -3762,7 +3705,7 @@ figcaption {
   background-size: cover;
   border-radius: 10px;
   height: 12.7vh;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
 }
 
 .b_card-text {
@@ -3777,7 +3720,7 @@ figcaption {
   width: 100%;
   height: 12.7vh;
   padding-left: 2vh;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   display: flex;
 }
 
@@ -4048,7 +3991,7 @@ figcaption {
   letter-spacing: normal;
   text-transform: none;
   margin-bottom: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 2vh;
   font-weight: 500;
   display: none;
@@ -4061,7 +4004,7 @@ figcaption {
   height: 6vh;
   padding-top: 0;
   padding-bottom: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 17px;
   font-weight: 500;
 }
@@ -4074,7 +4017,7 @@ figcaption {
   margin-bottom: 0;
   padding-left: 15px;
   padding-right: 15px;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 15px;
   overflow: clip;
 }
@@ -4133,7 +4076,7 @@ figcaption {
   height: 12vh;
   margin-bottom: 0;
   padding: 8px 15px 5vh;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 15px;
   font-weight: 400;
   overflow: auto;
@@ -4247,7 +4190,7 @@ figcaption {
   letter-spacing: normal;
   text-transform: none;
   margin-bottom: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 15px;
   font-weight: 500;
   position: relative;
@@ -4329,7 +4272,7 @@ figcaption {
   justify-content: center;
   align-items: center;
   margin-bottom: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 16px;
   font-weight: 400;
   display: flex;
@@ -4371,7 +4314,7 @@ figcaption {
   color: var(--black);
   border-radius: 10px;
   margin-bottom: 9vh;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-weight: 400;
 }
 
@@ -4402,7 +4345,7 @@ figcaption {
 
 .span-text {
   color: var(--black);
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 45px;
 }
 
@@ -4471,7 +4414,7 @@ figcaption {
 }
 
 .tablet-nav-text.w--current {
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   text-decoration: none;
 }
 
@@ -4531,7 +4474,7 @@ figcaption {
 
 .text-block-85 {
   color: var(--black);
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 18px;
   font-weight: 300;
 }
@@ -5212,7 +5155,7 @@ figcaption {
   padding-top: 6px;
   padding-left: 0;
   padding-right: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 18px;
   font-weight: 400;
   line-height: 105%;
@@ -5452,7 +5395,7 @@ figcaption {
 }
 
 .tablet-nav-cta-text.w--current {
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   text-decoration: none;
 }
 
@@ -5461,7 +5404,7 @@ figcaption {
 }
 
 .tablet-cta-2-text.w--current {
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   text-decoration: none;
 }
 
@@ -5470,7 +5413,7 @@ figcaption {
 }
 
 .tablet-cta-1-text.w--current {
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   text-decoration: none;
 }
 
@@ -5491,7 +5434,7 @@ figcaption {
   margin-top: 1px;
   padding-top: .155em;
   padding-bottom: .37em;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 15px;
   font-weight: 500;
   line-height: 0;
@@ -5514,7 +5457,7 @@ figcaption {
   margin-top: 1px;
   padding-top: .155em;
   padding-bottom: .37em;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 15px;
   font-weight: 500;
   line-height: 0;
@@ -5522,7 +5465,7 @@ figcaption {
 
 .text-span-65 {
   letter-spacing: -.3px;
-  font-family: mixta-pro, sans-serif;
+  font-family: mixta-pro, serif;
   font-size: 27px;
   font-style: italic;
 }
@@ -5569,7 +5512,7 @@ figcaption {
   letter-spacing: -1.5px;
   margin-top: 0;
   margin-bottom: 0;
-  font-family: Groteskly Yours Okta Neue;
+  font-family: urbane, sans-serif;
   font-size: 49px;
   font-weight: 400;
   line-height: 100%;
@@ -6824,7 +6767,7 @@ figcaption {
     position: relative;
   }
 
-  .section-text.after-hero, .section-text.under-work {
+  .section-text.after-hero {
     display: none;
   }
 
@@ -7322,7 +7265,7 @@ figcaption {
 
   .website-hero-titile {
     letter-spacing: -.15vw;
-    font-family: mixta-pro, sans-serif;
+    font-family: mixta-pro, serif;
     font-size: 7.5vw;
     line-height: 62%;
   }
@@ -7887,7 +7830,7 @@ figcaption {
   .b_card-main-text {
     width: 100%;
     color: var(--black);
-    font-family: Groteskly Yours Okta Neue;
+    font-family: urbane, sans-serif;
     font-size: 5vw;
     line-height: 5.5vw;
     display: block;
@@ -8254,7 +8197,7 @@ figcaption {
     letter-spacing: -.08vw;
     padding-top: .22em;
     padding-bottom: .38em;
-    font-family: Groteskly Yours Okta Neue;
+    font-family: urbane, sans-serif;
     font-size: 20px;
     line-height: 0;
     text-decoration: none;
@@ -8417,7 +8360,7 @@ figcaption {
   }
 
   .text-block-80 {
-    font-family: Groteskly Yours Okta Neue;
+    font-family: urbane, sans-serif;
     font-size: 30px;
     display: flex;
   }
@@ -8486,7 +8429,7 @@ figcaption {
   }
 
   .text-block-81 {
-    font-family: Groteskly Yours Okta Neue;
+    font-family: urbane, sans-serif;
     font-size: 5vw;
     font-weight: 400;
     display: flex;
@@ -8535,7 +8478,7 @@ figcaption {
 
   .text-block-84 {
     color: var(--black);
-    font-family: Groteskly Yours Okta Neue;
+    font-family: urbane, sans-serif;
     font-weight: 500;
   }
 
@@ -8600,7 +8543,7 @@ figcaption {
     margin-bottom: 24%;
   }
 
-  .iphone_middle-container, .left-image_1, .middle-image_1, .right-image_1, .middle-image_2, .left-image_2, .right-image_2, .iphone-overlay {
+  .iphone_middle-container, .left-image_1, .middle-image_1, .right-image_1, .middle-image_2, .left-image_2, .right-image_2 {
     border-radius: 15px;
   }
 
@@ -8814,7 +8757,7 @@ figcaption {
   .tablet-hero-text_block._1 {
     letter-spacing: -.9vw;
     margin-left: -.08em;
-    font-family: mixta-pro, sans-serif;
+    font-family: mixta-pro, serif;
     font-size: 20vw;
     font-style: italic;
     font-weight: 400;
@@ -8859,7 +8802,7 @@ figcaption {
     margin-left: 18px;
     margin-right: 18px;
     padding: .22em 0 .38em;
-    font-family: Groteskly Yours Okta Neue;
+    font-family: urbane, sans-serif;
     font-size: 14px;
     font-weight: 500;
     line-height: 0;
@@ -9077,7 +9020,7 @@ figcaption {
 }
 
 @media screen and (max-width: 767px) {
-  .section-text, .section-text.what-to-expect, .section-text.featrued-projects {
+  .section-text {
     margin-left: 0;
     margin-right: 0;
   }
@@ -9426,7 +9369,7 @@ figcaption {
     height: 3px;
   }
 
-  .iphone_right-container, .iphone_left-container, .iphone_middle-container, .left-image_1, .middle-image_1, .right-image_1, .middle-image_2, .left-image_2, .right-image_2, .iphone-overlay, .mobile-window {
+  .iphone_right-container, .iphone_left-container, .iphone_middle-container, .left-image_1, .middle-image_1, .right-image_1, .middle-image_2, .left-image_2, .right-image_2, .mobile-window {
     border-radius: 8px;
   }
 
@@ -9835,7 +9778,7 @@ figcaption {
     background-color: var(--black);
   }
 
-  .iphone-overlay, .mobile-window {
+  .mobile-window {
     border-radius: 10px;
   }
 
@@ -10003,32 +9946,76 @@ figcaption {
 
 
 
-/* Overlapping parallax page transition (Osmo).
-   Named .page-transition rather than Osmo's .transition to avoid colliding
-   with the existing Webflow .transition element, which is still the
-   first-load loader. */
-.page-transition {
-  z-index: 100;
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  overflow: clip;
+/* Page transitions -----------------------------------------------------------
+   Every navigation is a real page load (src/scripts/app.js); the browser
+   animates the change with a cross-document View Transition. It is the
+   overlapping parallax the site always had: the incoming page slides up the
+   full height of the screen while the outgoing one moves up a quarter and
+   darkens to 20%, both on the "parallax" curve over 0.7s (1.2s until Nov
+   2026; shortened so navigating feels immediate). Browsers without
+   cross-document View Transitions (Firefox for now) simply change page.
+   Reduced motion changes page at once. */
+@view-transition {
+  navigation: auto;
 }
 
-.page-transition__dark {
-  opacity: 0;
-  background-color: #000;
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
+::view-transition-group(root) {
+  animation-duration: 0.7s;
+}
+
+::view-transition-old(root) {
+  animation: page-leave 0.7s cubic-bezier(0.7, 0.05, 0.13, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: page-enter 0.7s cubic-bezier(0.7, 0.05, 0.13, 1) both;
+}
+
+@keyframes page-leave {
+  from { transform: translateY(0); filter: brightness(1); }
+  to { transform: translateY(-25vh); filter: brightness(0.2); }
+}
+
+@keyframes page-enter {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* The loader has played this visit: later pages never show it. */
+html.intro-done body .transition {
+  display: none;
+}
+
+/* No visible scrollbar anywhere; scrolling works as before. */
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Form controls take the page's typeface rather than the browser's. */
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
 }
 
 /* ===========================================================================
    Consolidated page CSS
    ---------------------------------------------------------------------------
-   These rules were previously repeated as inline <style> blocks in the <head>
+   These rules were previously repeated as inline \3c style> blocks in the <head>
    and <body> of every page (79 duplicated copies across 11 pages). They are
    identical everywhere, so they live here once instead.
 
@@ -10060,11 +10047,6 @@ html.lenis {
   overflow: hidden;
 }
 
-/* Always reserve the scrollbar gutter, so locking scroll (menu open, page
-   transition) does not shift the layout sideways. */
-html {
-  overflow-y: scroll;
-}
 
 /* Type scale tweaks -------------------------------------------------------- */
 @media only screen and (min-width: 1560px) {
@@ -10081,18 +10063,6 @@ html {
 
 a {
   color: inherit;
-}
-
-.menu_button-circle {
-  background-color: currentColor;
-}
-
-.main-button {
-  -webkit-mask-image: -webkit-radial-gradient(white, black);
-}
-
-.w--current .menu_line {
-  background-color: #e8e8e8;
 }
 
 /* First-load loader overlay ------------------------------------------------ */
@@ -10163,6 +10133,7 @@ body .transition {
 
 /* Magnetic cursor labels --------------------------------------------------- */
 body:has([cursor-viewproject]:hover) .cursor-viewproject,
+body:has(.work-project:hover) .cursor-viewproject,
 body:has([cursor-startproject]:hover) .cursor-startproject,
 body:has(.button:hover) .cursor-viewproject,
 body:has(.button:hover) .cursor-startproject {
