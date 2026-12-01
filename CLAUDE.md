@@ -25,7 +25,7 @@ This repository is also **the development environment for the shared CMS**: its 
 
 ## Deployment and environment
 
-`vercel.ts` provides clean URLs, the `/index` and `/sitemap.xml` redirects and staging’s `X-Robots-Tag: noindex` header. `PUBLIC_FORM_ENDPOINT` (contact form) lives in Vercel env vars and a git-ignored `.env`; it is not set yet. Fonts come from an Adobe Fonts kit tied to the production domain. The public domain is still served by Webflow (DNS at Porkbun); the Vercel build is https://stasiosdesign.vercel.app. Moving the domain is on hold until the form has an endpoint.
+`vercel.ts` provides clean URLs, the `/index`, `/sitemap.xml` and old `/contact` redirects and staging’s `X-Robots-Tag: noindex` header. `PUBLIC_FORM_ENDPOINT` (contact form) lives in Vercel env vars (Production and Preview, set 1 Dec 2026) and, for local work, a git-ignored `.env`: it is the Formspark form "Stasios Design - Let's Talk", `https://submit-form.com/4vJis0c9V` (dashboard.formspark.io), which accepts submissions only from stasiosdesign.com, stasiosdesign.vercel.app, stasiosdesign-staging.vercel.app and localhost. It is read at build time: after changing it, redeploy. Fonts come from an Adobe Fonts kit tied to the production domain. Since 1 Dec 2026 the domain is served by Vercel (DNS at Porkbun): https://www.stasiosdesign.com is production, and stasiosdesign.com 308-redirects to it. The pre-move DNS records are in `../dns-rollback-stasiosdesign-2026-12-01.md`. The Webflow site no longer has the custom domains but still exists, on its Basic plan.
 
 ## The CMS
 
