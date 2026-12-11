@@ -22,3 +22,7 @@ source-assets/
 !studio/.env.production
 *.tsbuildinfo
 studio/.sanity/
+
+# The page editor's canvas script, copied from ../shared-sanity-cms/dist for the
+# development Studio until a CMS release serves it itself (remove it then)
+studio/static/cms-canvas.js

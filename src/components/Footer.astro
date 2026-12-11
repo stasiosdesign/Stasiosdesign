@@ -25,8 +25,8 @@ const mailto = `mailto:${email}?subject=Hi%20Stas%2C%20I%20need%20a%20Website`;
 const tel = telHref(phone);
 ---
 
-<section class="section-vh footer" {...pageDoc('homePage')}>
-      <div class="footer-container">
+<section class="section-vh footer" {...pageDoc('homePage')} data-page-field="footer" data-page-format="section">
+      <div class="footer-container" data-cms-show="desktop">
         <div class="w-layout-blockcontainer footer-title-desktop w-container">
           <div class="inner-desktop">
             <div class="text-block-52" data-page-field="footer.heading">{t('footer.heading')}</div>
@@ -98,7 +98,7 @@ const tel = telHref(phone);
           </div>
         </div>
       </div>
-      <div class="tablet-footer">
+      <div class="tablet-footer" data-cms-show="tablet phone">
         {contactFirst && (
         <div class="div-block-203">
           <div class="text-block-81" data-page-field="footer.getInContact">{t('footer.getInContact')}</div>
@@ -131,9 +131,6 @@ const tel = telHref(phone);
             <a href="https://www.linkedin.com/in/stas-anastasiou-32a1a5195/" target="_blank" class="menu-text">LinkedIn<br></a>
             <a href={mailto} class="menu-text">Email<br></a>
             <a href="https://www.behance.net/anastaianastas" target="_blank" class="menu-text">Behance</a>
-            <div class="code-embed-menu w-embed">
-
-            </div>
           </div>
         </div>
         <div class="div-block-205"></div>

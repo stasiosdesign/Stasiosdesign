@@ -7,6 +7,12 @@
    on the first page; every later page load skips it (the inline script in
    Layout.astro marks <html> as `intro-done` before the first paint, so the
    loader never shows).
+
+   Once the wipe has played, the page is marked `intro-done` too, so the
+   loader stays hidden for the rest of the visit: Webflow resets its
+   interactions whenever the window crosses a breakpoint (a tablet turned,
+   a window resized, the Studio's page editor switching Phone to Laptop),
+   which put the loader back over the page, stuck (2026-12-10).
 --------------------------------------------------------------------------- */
 import { gsap, CustomEase } from './lib/gsap.js';
 import { webflow } from './webflow.js';
@@ -28,4 +34,28 @@ export function intro() {
 
   document.body.classList.add('no-scroll-transition');
   setTimeout(() => document.body.classList.remove('no-scroll-transition'), INTRO_LOCK_MS);
+
+  markDoneWhenHidden();
+}
+
+// The moment Webflow hides the loader (its wipe ends with display: none,
+// about 1.8 s in), the page is marked as past it; at the latest after
+// INTRO_DONE_MS, should the wipe never end (a reset mid-wipe).
+const INTRO_DONE_MS = 4000;
+
+function markDoneWhenHidden() {
+  const loader = document.querySelector('.transition');
+  const root = document.documentElement;
+  if (!loader) return;
+  let timer;
+  const done = () => {
+    observer.disconnect();
+    clearTimeout(timer);
+    root.classList.add('intro-done');
+  };
+  const observer = new MutationObserver(() => {
+    if (getComputedStyle(loader).display === 'none') done();
+  });
+  observer.observe(loader, { attributes: true, attributeFilter: ['style', 'class'] });
+  timer = setTimeout(done, INTRO_DONE_MS);
 }

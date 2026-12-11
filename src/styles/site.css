@@ -9987,9 +9987,11 @@ figcaption {
   }
 }
 
-/* The loader has played this visit: later pages never show it. */
+/* The loader has played this visit: later pages never show it, nor does
+   this one once it has played (transition.js). Important over the inline
+   styles Webflow's interactions write, which a breakpoint change resets. */
 html.intro-done body .transition {
-  display: none;
+  display: none !important;
 }
 
 /* No visible scrollbar anywhere; scrolling works as before. */

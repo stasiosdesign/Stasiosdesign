@@ -13,6 +13,11 @@ type Doc = { _id: string; _type: string; [field: string]: unknown };
 export const homePage = {
   _id: 'homePage',
   _type: 'homePage',
+  menu: {
+    home: 'HOME', work: 'WORK', about: 'ABOUT', talk: 'TALK', contact: 'Contact Me',
+    sideTitle: 'MENU', sideHome: 'Home', sideWork: 'Work', sideAbout: 'About', sideTalk: 'Let’s Talk',
+    socials: 'SOCIALS', instagram: 'Instagram', linkedin: 'LinkedIn', email: 'Email', behance: 'Behance',
+  },
   hero: {
     line1: 'creative',
     line2: 'website',
@@ -23,6 +28,8 @@ export const homePage = {
     statement: 'Standout *websites* that turn *visitors* into *clients.*',
     tabletLines: ['For', 'websites', 'Poeple ', 'Remember.'],
     tabletLead: 'I design and develop standout websites that turn visitors into clients.',
+    cornerLeft: '[STASIOS',
+    cornerRight: 'DESIGN]',
   },
   intro: {
     lines: ['High-end websites', 'for future driven', 'companies', 'amplify your', 'brand, stand out,', 'and attract more', 'clients.'],
@@ -34,6 +41,7 @@ export const homePage = {
     note: 'to see if we’re a good fit, no pressure no sales pitch.',
   },
   recentWorks: { heading: 'Recent Works', subheading: 'website design & development' },
+  showcase: { cursorLabel: '[View Projects]' },
   expectations: {
     heading: 'What to Expect',
     subheading: 'working with me',
@@ -62,12 +70,20 @@ export const homePage = {
     lead: 'Good design grabs attention, but great copywriting keeps it.',
     text: 'I write sharp, purposeful messaging that speaks to your audience and captures your brand',
     textPhone: 'I craft sharp, purposeful messaging that speaks to your audience and captures your brand',
+    animOpening: 'Sometimes, good copy is about removing',
+    animCrossed1: 'unnecessary',
+    animKept: 'words',
+    animCrossed2: 'that you don\'t',
+    animCrossed3: 'need',
+    animClosing: 'from your site.',
   },
   solutions: {
+    crossedHeading: 'Frustrations',
+    heading: 'Solutions',
     cards: [
-      { _key: 'beautiful', subheading: 'Site feels basic and uninspired.', text: 'I’ll create a stunning website showcasing your work, boosting your business and attracting the clients you want' },
-      { _key: 'leads', subheading: 'Visitors scroll past; Not reach out.', text: 'Conversion based strategies that captivate your audience, showcase your talent, and turn clicks into clients' },
-      { _key: 'kind', subheading: 'Not standing out; Your blending in', text: 'A fully custom website, aligned with your brand, built to stand out and keep you ahead of the competition.' },
+      { _key: 'beautiful', titleCrossed: 'Generic', titleFirst: 'Beautiful', titleSecond: 'Site', subheading: 'Site feels basic and uninspired.', text: 'I’ll create a stunning website showcasing your work, boosting your business and attracting the clients you want' },
+      { _key: 'leads', titleCrossed: 'Losing', titleFirst: 'Driving', titleSecond: 'Leads', subheading: 'Visitors scroll past; Not reach out.', text: 'Conversion based strategies that captivate your audience, showcase your talent, and turn clicks into clients' },
+      { _key: 'kind', titleCrossed: 'Many', titleFirst: 'One of', titleSecond: 'a Kind', subheading: 'Not standing out; Your blending in', text: 'A fully custom website, aligned with your brand, built to stand out and keep you ahead of the competition.' },
     ],
     button: 'Get a free quote',
   },

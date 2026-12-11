@@ -1,4 +1,5 @@
 ---
+import { menuWords } from '../cms/menu';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { getDocument, pageDoc, reader } from '../cms/content';
@@ -10,6 +11,7 @@ const { t } = reader(await getDocument('workPage'), D.workPage);
 const mk = reader(await getDocument(D.mikhailRiches._id), D.mikhailRiches);
 const csj = reader(await getDocument(D.csjArchitects._id), D.csjArchitects);
 const arch = reader(await getDocument(D.architecturalWorks._id), D.architecturalWorks);
+const menu = await menuWords();
 ---
 
 <Layout
@@ -23,14 +25,11 @@ const arch = reader(await getDocument(D.architecturalWorks._id), D.architectural
   doc={{ id: 'workPage' }}
 >
   <section class="work-section">
-    <div class="nav-black">
-      <a href="/" class="nav-text-home-black">HOME</a>
-      <a href="/work" aria-current="page" class="nav-text-work-black w--current">WORK</a>
-      <a href="/work" aria-current="page" class="nav-text-about-black w--current">ABOUT</a>
-      <a href="/lets-talk" class="nav-text-chat-black">TALK</a>
-      <div class="nav-code-black w-embed">
-        
-      </div>
+    <div class="nav-black" {...menu.attrs}>
+      <a href="/" class="nav-text-home-black" data-page-field="menu.home">{menu.t('menu.home')}</a>
+      <a href="/work" aria-current="page" class="nav-text-work-black w--current" data-page-field="menu.work">{menu.t('menu.work')}</a>
+      <a href="/work" aria-current="page" class="nav-text-about-black w--current" data-page-field="menu.about">{menu.t('menu.about')}</a>
+      <a href="/lets-talk" class="nav-text-chat-black" data-page-field="menu.talk">{menu.t('menu.talk')}</a>
     </div>
     <div class="heading-work">
       <div class="work-my" data-page-field="hero.line1">{t('hero.line1')}</div>
@@ -58,25 +57,25 @@ const arch = reader(await getDocument(D.architecturalWorks._id), D.architectural
         </a>
       </div>
       <div class="w-layout-cell">
-        <a href="/mikhail-riches" class="work-project mk w-inline-block">
+        <a href="/mikhail-riches" class="work-project mk w-inline-block" {...pageDoc(D.mikhailRiches._id, 'caseStudy')} data-page-item>
           <div cursor-viewproject="" class="div-block-249"></div>
         </a>
       </div>
       <div class="w-layout-cell">
-        <a href="/work-csj-architects" class="work-project csj w-inline-block">
+        <a href="/work-csj-architects" class="work-project csj w-inline-block" {...pageDoc(D.csjArchitects._id, 'caseStudy')} data-page-item>
           <div cursor-viewproject="" class="div-block-249"></div>
         </a>
       </div>
     </div>
     <div class="work-full-container">
       <section class="case-study-container">
-        <div class="work-case-study _1" {...pageDoc(D.mikhailRiches._id, 'caseStudy')}>
+        <div class="work-case-study _1" {...pageDoc(D.mikhailRiches._id, 'caseStudy')} data-page-item>
           <div class="work-case-study-text-container">
             <div class="text-block-76" data-page-field="listTitle">{mk.t('listTitle')}</div>
             <div class="text-block-76" data-page-field="listYear">{mk.t('listYear')}</div>
           </div>
         </div>
-        <div class="work-case-study _2" {...pageDoc(D.csjArchitects._id, 'caseStudy')}>
+        <div class="work-case-study _2" {...pageDoc(D.csjArchitects._id, 'caseStudy')} data-page-item>
           <div class="work-case-study-text-container">
             <div class="text-block-76" data-page-field="listTitle">{csj.t('listTitle')}</div>
             <div class="text-block-76" data-page-field="listYear">{csj.t('listYear')}</div>
@@ -84,7 +83,7 @@ const arch = reader(await getDocument(D.architecturalWorks._id), D.architectural
         </div>
       </section>
       <section class="case-study-container">
-        <a href="/work-architectural-works" class="work-case-study _3 w-inline-block" {...pageDoc(D.architecturalWorks._id, 'caseStudy')}>
+        <a href="/work-architectural-works" class="work-case-study _3 w-inline-block" {...pageDoc(D.architecturalWorks._id, 'caseStudy')} data-page-item>
           <div class="work-case-study-text-container">
             <div class="text-block-76" data-page-field="listTitle">{arch.t('listTitle')}</div>
             <div class="text-block-76" data-page-field="listYear">{arch.t('listYear')}</div>

@@ -1,17 +1,19 @@
 ---
+import { menuWords } from '../cms/menu';
 // Not found: the site's nav, a short message and a way back, laid out like
 // the About placeholder (its section and centred block), so a broken or old
 // link never lands on a blank page.
 import Layout from '../layouts/Layout.astro';
+const menu = await menuWords();
 ---
 
 <Layout title="Stasiosdesign - Page not found" pageId="65df193093f48b20c5d503f9" bodyClass="body-10" containerClass="body-container">
   <section class="section">
-    <div class="nav-black">
-      <a href="/" class="nav-text-home-black">HOME</a>
-      <a href="/work" class="nav-text-work-black">WORK</a>
-      <a href="/work" class="nav-text-about-black">ABOUT</a>
-      <a href="/lets-talk" class="nav-text-chat-black">TALK</a>
+    <div class="nav-black" {...menu.attrs}>
+      <a href="/" class="nav-text-home-black" data-page-field="menu.home">{menu.t('menu.home')}</a>
+      <a href="/work" class="nav-text-work-black" data-page-field="menu.work">{menu.t('menu.work')}</a>
+      <a href="/work" class="nav-text-about-black" data-page-field="menu.about">{menu.t('menu.about')}</a>
+      <a href="/lets-talk" class="nav-text-chat-black" data-page-field="menu.talk">{menu.t('menu.talk')}</a>
     </div>
     <div class="div-block-211">
       <div class="text-block-85">Page not found</div>

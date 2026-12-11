@@ -1,4 +1,5 @@
 ---
+import { menuWords } from '../cms/menu';
 import Layout from '../layouts/Layout.astro';
 import { getDocument, reader } from '../cms/content';
 import * as D from '../cms/defaults';
@@ -11,6 +12,7 @@ const email = t('contact.email');
 const phone = t('contact.phone');
 const mailto = `mailto:${email}?subject=Hi%20Stas%2C%20I%20need%20a%20website`;
 const tel = telHref(phone);
+const menu = await menuWords();
 ---
 
 <Layout
@@ -20,26 +22,23 @@ const tel = telHref(phone);
   containerClass="body-container-contact"
   doc={{ id: 'letsTalkPage' }}
 >
-  <div class="nav-black">
-    <a href="/" class="nav-text-home-black">HOME</a>
-    <a href="/work" class="nav-text-work-black">WORK</a>
-    <a href="/work" class="nav-text-about-black">ABOUT</a>
-    <a href="/lets-talk" aria-current="page" class="nav-text-chat-black w--current">TALK</a>
-    <div class="nav-code-black w-embed">
-      
-    </div>
+  <div class="nav-black" {...menu.attrs}>
+    <a href="/" class="nav-text-home-black" data-page-field="menu.home">{menu.t('menu.home')}</a>
+    <a href="/work" class="nav-text-work-black" data-page-field="menu.work">{menu.t('menu.work')}</a>
+    <a href="/work" class="nav-text-about-black" data-page-field="menu.about">{menu.t('menu.about')}</a>
+    <a href="/lets-talk" aria-current="page" class="nav-text-chat-black w--current" data-page-field="menu.talk">{menu.t('menu.talk')}</a>
   </div>
   <div class="c-heading">
     <div data-w-id="0fd1091f-6292-d5aa-edf7-4e4c93ed1244" class="contact-l">LET’S</div>
     <div data-w-id="0fd1091f-6292-d5aa-edf7-4e4c93ed1246" class="contact-r">TALK</div>
   </div>
-  <a href={mailto} class="link-block _2 w-inline-block">
+  <a href={mailto} class="link-block _2 w-inline-block" data-cms-show="tablet phone">
     <div class="b_card-main-text _2">I&#x27;m Ana<span class="text-span-47">stas</span>ios. <span data-page-field="intro.message">{t('intro.message')}</span> <span class="text-span-46" data-page-field="contact.email">{email}</span></div>
   </a>
   <section id="contact-section" class="c-section">
     <div class="left-margin"></div>
     <div data-w-id="e27fbe97-9b92-998b-b3c3-3788bd5ecb1a" class="c-container">
-      <div class="tablet-lets-talk-contianer">
+      <div class="tablet-lets-talk-contianer" data-cms-show="tablet phone">
         <div class="_1-container">
           <div class="profile"></div>
           <div class="letstalk-arrow"></div>
@@ -64,7 +63,7 @@ const tel = telHref(phone);
           </a>
         </div>
       </div>
-      <div class="c-left">
+      <div class="c-left" data-cms-show="desktop">
         <div class="b_card-container">
           <div class="b_card-top-container">
             <div class="b_card-profile"></div>

@@ -32,6 +32,8 @@ interface Props {
   startLabel?: string;
   viewLabelClass?: string;
   lottieId?: string;
+  /** The Sanity field the view label shows, where it is one (GlobalElements). */
+  viewLabelField?: { doc: string; field: string };
   /** The Sanity document the page shows (src/cms/content.ts, pageDoc): its ID and, for a case study, its type. Named on the content wrapper for the Visual editor. */
   doc?: { id: string; type?: string };
 }
@@ -47,6 +49,7 @@ const {
   viewLabelClass,
   lottieId,
   doc,
+  viewLabelField,
 } = Astro.props;
 const docAttrs = doc ? pageDoc(doc.id, doc.type) : {};
 // Staging (every Vercel deployment but main's) is never indexed: it is built
@@ -120,7 +123,7 @@ const schema = JSON.stringify(graph(seo, origin, canonical, title));
     <Fragment>
       <TabletNav />
       <SideMenu />
-      <GlobalElements viewLabel={viewLabel} startLabel={startLabel} viewLabelClass={viewLabelClass} lottieId={lottieId} />
+      <GlobalElements viewLabel={viewLabel} viewLabelField={viewLabelField} startLabel={startLabel} viewLabelClass={viewLabelClass} lottieId={lottieId} />
     </Fragment>
   )}
   <div class={containerClass} data-page-root {...docAttrs}>

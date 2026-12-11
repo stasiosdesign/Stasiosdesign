@@ -1,4 +1,5 @@
 ---
+import { menuWords } from '../cms/menu';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { getDocument, pageDoc, reader } from '../cms/content';
@@ -11,6 +12,7 @@ const next = reader(await getDocument(D.architecturalWorks._id), D.architectural
 
 // The same page is also published at /mikhail-riches-copy, under another Webflow page id.
 const { pageId = '67f443f41da89e176a75b306' } = Astro.props;
+const menu = await menuWords();
 ---
 
 <Layout
@@ -23,14 +25,11 @@ const { pageId = '67f443f41da89e176a75b306' } = Astro.props;
 >
   <section class="w1-section-hero">
     <div class="w1-container-hero">
-      <div class="nav-black">
-        <a href="/" class="nav-text-home-black">HOME</a>
-        <a href="/work" class="nav-text-work-black">WORK</a>
-        <a href="/work" class="nav-text-about-black">ABOUT</a>
-        <a href="/lets-talk" class="nav-text-chat-black">TALK</a>
-        <div class="nav-code-black w-embed">
-          
-        </div>
+      <div class="nav-black" {...menu.attrs}>
+        <a href="/" class="nav-text-home-black" data-page-field="menu.home">{menu.t('menu.home')}</a>
+        <a href="/work" class="nav-text-work-black" data-page-field="menu.work">{menu.t('menu.work')}</a>
+        <a href="/work" class="nav-text-about-black" data-page-field="menu.about">{menu.t('menu.about')}</a>
+        <a href="/lets-talk" class="nav-text-chat-black" data-page-field="menu.talk">{menu.t('menu.talk')}</a>
       </div>
       <div class="casestudy_hero_text_container">
         <div class="w1-title-wrapper">

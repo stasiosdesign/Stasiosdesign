@@ -3,20 +3,25 @@
  * The black top bar shown on tablet and phone widths, with the "Menu" button
  * that opens the side menu (src/scripts/features/menu.js).
  */
+import { getDocument, pageDoc, reader } from '../cms/content';
+import * as D from '../cms/defaults';
 import { currentPage } from '../lib/current-page';
 
 const here = currentPage(Astro.url);
 const current = (href: string) => href === here;
+
+// Its button's words are the home page document's menu section (global)
+const { t } = reader(await getDocument('homePage'), D.homePage);
 ---
 
-<div class="tablet-nav-black">
+<div class="tablet-nav-black" {...pageDoc('homePage')} data-cms-show="tablet phone">
     <div class="tablet-nav-left">
       <a href="/" aria-current={current('/') ? 'page' : undefined} class:list={['div-block-226 w-inline-block', { 'w--current': current('/') }]}></a>
       <a href="/" aria-current={current('/') ? 'page' : undefined} class:list={['tablet-nav-text', { 'w--current': current('/') }]}>stasios<span class="text-span-56">design</span></a>
     </div>
     <div class="div-block-227">
       <a href="/lets-talk" aria-current={current('/lets-talk') ? 'page' : undefined} class:list={['tablet-nav--cta-right w-inline-block', { 'w--current': current('/lets-talk') }]}>
-        <div class="tablet-nav-cta-text">Contact Me</div>
+        <div class="tablet-nav-cta-text" data-page-field="menu.contact">{t('menu.contact')}</div>
       </a>
       <div data-w-id="f3757ca6-21a1-9803-d563-24f80721db24" class="tablet-nav-right">
         <div class="tablet-hamburger-menu">

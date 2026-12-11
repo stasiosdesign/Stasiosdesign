@@ -1,10 +1,12 @@
 ---
+import { menuWords } from '../cms/menu';
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import { getDocument, reader } from '../cms/content';
 import * as D from '../cms/defaults';
 
 const { t } = reader(await getDocument('aboutPage'), D.aboutPage);
+const menu = await menuWords();
 ---
 
 <Layout
@@ -15,14 +17,11 @@ const { t } = reader(await getDocument('aboutPage'), D.aboutPage);
   doc={{ id: 'aboutPage' }}
 >
   <section class="section">
-    <div class="nav-black">
-      <a href="/" class="nav-text-home-black">HOME</a>
-      <a href="/work" class="nav-text-work-black">WORK</a>
-      <a href="/work" class="nav-text-about-black">ABOUT</a>
-      <a href="/lets-talk" class="nav-text-chat-black">TALK</a>
-      <div class="nav-code-black w-embed">
-        
-      </div>
+    <div class="nav-black" {...menu.attrs}>
+      <a href="/" class="nav-text-home-black" data-page-field="menu.home">{menu.t('menu.home')}</a>
+      <a href="/work" class="nav-text-work-black" data-page-field="menu.work">{menu.t('menu.work')}</a>
+      <a href="/work" class="nav-text-about-black" data-page-field="menu.about">{menu.t('menu.about')}</a>
+      <a href="/lets-talk" class="nav-text-chat-black" data-page-field="menu.talk">{menu.t('menu.talk')}</a>
     </div>
     <div class="div-block-211">
       <div class="div-block-210"></div>

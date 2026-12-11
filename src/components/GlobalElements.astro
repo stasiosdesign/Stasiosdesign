@@ -1,4 +1,6 @@
 ---
+import { pageDoc } from '../cms/content';
+
 /**
  * The first-load loader (Webflow's Lottie wipe, played by clicking
  * `.transition-trigger`, once per visit: src/scripts/transition.js) and the two
@@ -7,6 +9,8 @@
 interface Props {
   /** Label that follows the pointer over project links, e.g. "[View Project]". */
   viewLabel?: string;
+  /** The Sanity field it shows, where it is one (the home page's showcase), so the Studio can edit it. */
+  viewLabelField?: { doc: string; field: string };
   /** Label over "start a project" links, e.g. "[Start Your Project]". */
   startLabel?: string;
   /** The Work page styles its view label with an extra class. */
@@ -19,6 +23,7 @@ const {
   viewLabel = '[View Projects]',
   startLabel = '[View Projects]',
   viewLabelClass,
+  viewLabelField,
   lottieId = 'ee8dc74a-74cf-d16c-175f-146e55779441',
 } = Astro.props;
 ---
@@ -36,12 +41,9 @@ const {
           </div><img loading="lazy" src="/assets/logos/Logo-σ-white-σ-SVG.svg" alt="" class="transition-logo-img">
         </div>
       </div>
-      <div class="html w-embed">
-
-      </div>
     </div>
-    <div class="cursor-viewproject">
-      <p class={viewLabelClass}>{viewLabel}<br></p>
+    <div class="cursor-viewproject" {...(viewLabelField ? pageDoc(viewLabelField.doc) : {})}>
+      <p class={viewLabelClass} data-page-field={viewLabelField?.field}>{viewLabel}<br></p>
     </div>
     <div class="cursor-startproject">
       <p>{startLabel}<br></p>
