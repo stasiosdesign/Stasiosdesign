@@ -26,6 +26,8 @@ const LIVE_ORIGIN = process.env.SANITY_STUDIO_PRODUCTION_ORIGIN ?? ''
 
 /** The publishing route, on the live site's Vercel deployment, from the hosted and the local Studio alike */
 const PUBLISH_ROUTE = 'https://stasiosdesign.vercel.app/api/publish'
+/** The Let's Talk form's submissions from Formspark (api/submissions.ts), on the same deployment, read-only */
+const SUBMISSIONS_ROUTE = 'https://stasiosdesign.vercel.app/api/submissions'
 
 export const project: CmsProjectConfig = {
   projectId: '9k36yeeg',
@@ -92,6 +94,15 @@ export const project: CmsProjectConfig = {
     // The staging site is static too (rebuilt by its own deploy hook after
     // every staging write): a publish waits for it, through its build stamp
     stagingBuilds: true,
+  },
+
+  // Content's Form Submissions section: what people sent through Let's Talk,
+  // read through the site's route, which holds the Formspark key. An absolute
+  // address, as publishing's: the route is on the live deployment even when
+  // the Visual editor shows your dev server
+  submissions: {
+    route: SUBMISSIONS_ROUTE,
+    dashboard: {label: 'Open in Formspark', href: 'https://dashboard.formspark.io'},
   },
 
   plugins: [
