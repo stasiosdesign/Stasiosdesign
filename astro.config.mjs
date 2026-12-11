@@ -68,6 +68,11 @@ export default defineConfig({
   // of the layout, so it is not collapsed.
   compressHTML: false,
 
+  // No Astro toolbar on the page while it runs locally (11 Dec 2026, the
+  // user's ask): the Studio's page editor shows the dev server, and the
+  // toolbar sat over the page there. Builds never had it.
+  devToolbar: { enabled: false },
+
   integrations: [
     // Pages kept out of search (src/lib/seo.ts, noindex) are kept out of the sitemap too.
     sitemap({ filter: (page) => !UNLISTED.some((path) => page.replace(/\/$/, '').endsWith(path)) }),
