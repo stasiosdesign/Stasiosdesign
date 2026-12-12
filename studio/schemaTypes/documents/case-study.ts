@@ -29,8 +29,8 @@ export const caseStudy = defineType({
     lineField('year', 'Year', 'The third: a year or a span.'),
     lineField('listTitle', 'List name', 'Its name in the Work page’s list, e.g. "MK Architects".'),
     lineField('listYear', 'List year', 'Its year in the Work page’s list.'),
-    defineField({name: 'headline', title: 'Headline', type: 'string', description: 'The large line revealed word by word.'}),
-    defineField({name: 'summary', title: 'Summary', type: 'text', rows: 4, description: 'Under Read More.'}),
+    defineField({name: 'headline', title: 'Headline', type: 'string'}),
+    defineField({name: 'summary', title: 'Summary', type: 'text', rows: 4}),
     defineField({
       name: 'problems',
       title: 'Problems',

@@ -1,110 +1,171 @@
 import {defineType} from 'sanity'
 import {HomeIcon} from '@sanity/icons/Home'
-import {pageSection} from '@stasiosdesign/sanity-cms'
+import {pageGroup, pageSection} from '@stasiosdesign/sanity-cms'
 import {blocksField, lineField, linesField, textField} from '../shared/fields'
 
-// The home page, section by section in the order it shows them, and the
-// footer that ends every page but Let's Talk. A singleton with the fixed ID
-// "homePage". Where the phone layout has its own wording, it has its own
-// field ("on phones"); otherwise one field serves every layout. The
-// animated word-art (Generic → Beautiful Site, the copy that crosses words
-// out, [STASIOS DESIGN]) and the navigation stay in the site's code.
+// The home page, section by section in the order it shows them, with the
+// menu at the top of every page and the footer that ends every page but
+// Let's Talk (both global: kept here, shown everywhere). A singleton with
+// the fixed ID "homePage". Where the phone layout has its own wording, it
+// has its own field ("on phones"); otherwise one field serves every
+// layout. Every word on the page is a field (2026-12-11, the user's ask),
+// the animated word-art included: its words are here, its animation (which
+// words are struck through, the question marks) is the site's.
 export const homePage = defineType({
   name: 'homePage',
   title: 'Home page',
   type: 'document',
   icon: HomeIcon,
   fields: [
-    pageSection('hero', 'Hero', 'The opening: the three large words and the buttons, and the tablet and phone version of it.', [
-      lineField('line1', 'First word', 'The top line: "creative".'),
-      lineField('line2', 'Second word', 'The middle line, in the script face: "website".'),
-      lineField('line3', 'Third word', 'The bottom line: "designer".'),
-      lineField('viewWork', 'View work button', 'Shown in brackets: [VIEW WORK]. Goes to the Work page.'),
-      lineField('quoteButton', 'Quote button', 'Goes to Let’s Talk.'),
-      lineField('readMoreButton', 'Read more button'),
-      textField('statement', 'Statement', 'The line under the hero. Words in *asterisks* are the highlighted ones: Standout *websites* that turn *visitors* into *clients.*', 2),
-      linesField('tabletLines', 'Tablet and phone headline', 'The four large lines on tablets and phones, one per line: "For", "websites", "People", "Remember."'),
-      textField('tabletLead', 'Tablet and phone line', 'The sentence under that headline.', 2),
+    // The side menu and the tablet bar's button joined the menu on 2026-12-11 (they were the site's code)
+    pageSection('menu', 'Menu', 'Where each link goes stays in the site’s code.', [
+      pageGroup('bar', 'Top bar', [
+        lineField('home', 'Link: Home'),
+        lineField('work', 'Link: Work'),
+        lineField('about', 'Link: About'),
+        lineField('talk', 'Link: Talk'),
+        lineField('contact', 'Button: Contact me'),
+      ]),
+      pageGroup('side', 'Side menu', [
+        lineField('sideTitle', 'Heading'),
+        lineField('sideHome', 'Link: Home'),
+        lineField('sideWork', 'Link: Work'),
+        lineField('sideAbout', 'Link: About'),
+        lineField('sideTalk', 'Link: Let’s Talk'),
+        lineField('socials', 'Heading: Socials'),
+        lineField('instagram', 'Link: Instagram'),
+        lineField('linkedin', 'Link: LinkedIn'),
+        lineField('email', 'Link: Email', 'Uses the footer’s email address.'),
+        lineField('behance', 'Link: Behance'),
+      ]),
+    ], {global: true}),
+    // The hero has two versions (2026-12-11): one for desktops, one for tablets and phones, each in its group
+    pageSection('hero', 'Hero', '', [
+      pageGroup('desktop', 'Desktop', [
+        lineField('line1', 'Heading 1'),
+        lineField('line2', 'Heading 2'),
+        lineField('line3', 'Heading 3'),
+        lineField('viewWork', 'Button: View work'),
+        textField('statement', 'Tagline', 'Put *asterisks* around the highlighted words.', 2),
+        lineField('cornerLeft', 'Corner: left'),
+        lineField('cornerRight', 'Corner: right'),
+      ]),
+      pageGroup('tablet', 'Tablet and phone', [
+        linesField('tabletLines', 'Heading', ''),
+        textField('tabletLead', 'Paragraph', undefined, 2),
+        lineField('quoteButton', 'Button: Quote'),
+        lineField('readMoreButton', 'Button: Read more'),
+      ]),
     ]),
-    pageSection('intro', 'Introduction', 'The large statement under the hero on tablets and phones, revealed word by word, and its round button.', [
-      linesField('lines', 'Statement', 'Each line is revealed on its own, in order.'),
-      textField('button', 'Round button', 'Two lines: start a new line where it breaks.', 2),
+    pageSection('intro', 'Introduction', '', [
+      linesField('lines', 'Large paragraph', ''),
+      textField('button', 'Button: Round', 'Start a new line where it breaks.', 2),
     ]),
-    pageSection('offer', 'Offer', 'Under the hero: what the websites do, and the call to book.', [
-      textField('text', 'Text'),
-      lineField('button', 'Button', 'Opens the booking page (Calendly).'),
-      textField('note', 'Note', 'Beside the button.', 2),
+    pageSection('offer', 'Offer', '', [
+      textField('text', 'Paragraph'),
+      lineField('button', 'Button: Book a call'),
+      textField('note', 'Small print', undefined, 2),
     ]),
-    pageSection('recentWorks', 'Recent works', 'The heading over the case studies.', [
+    pageSection('recentWorks', 'Recent works', '', [lineField('heading', 'Heading')]),
+    // A component (2026-12-11): the two case-study mockups move and react to the pointer, so the
+    // section is chosen whole, on the page and in the layers, and its words are set in the panel.
+    // Its pictures stay in the site's code (the site has no picture fields yet).
+    pageSection(
+      'showcase',
+      'Case-study showcase',
+      'The pictures stay in the site’s code.',
+      [lineField('cursorLabel', 'Cursor label', 'Follows the pointer over the mockups.')],
+      {component: true},
+    ),
+    pageSection('expectations', 'What to expect', '', [
       lineField('heading', 'Heading'),
-      lineField('subheading', 'Line under the heading'),
-    ]),
-    pageSection('expectations', 'What to expect', 'Working with me: the heading, the four points, the about card and Clean Code.', [
-      lineField('heading', 'Heading'),
-      lineField('subheading', 'Line under the heading'),
+      lineField('subheading', 'Subheading'),
       blocksField(
         'points',
-        'Points',
-        'The four cards: a large word and the line under it.',
-        [lineField('value', 'Large word', 'e.g. "Fast"'), lineField('label', 'Line under it', 'e.g. "turnaround time"')],
+        'Cards',
+        '',
+        [lineField('value', 'Large word'), lineField('label', 'Label')],
         'value',
       ),
-      lineField('aboutIntro', 'About: first sentence', 'Shown in bold: "I’m Anastasios – but you can call me Stas."'),
-      textField('aboutText', 'About: the rest', 'After the first sentence, on larger screens.'),
-      textField('aboutPhone', 'About, on phones', 'The whole text of the about card on phones.', 4),
-      lineField('cleanCode', 'Clean Code card'),
-      lineField('cleanCodeButton', 'Clean Code button', 'Opens the booking page (Calendly).'),
+      pageGroup('about', 'About card', [
+        lineField('aboutIntro', 'Bold sentence'),
+        textField('aboutText', 'Paragraph'),
+        textField('aboutPhone', 'Paragraph (tablet and phone)', 'Replaces both on tablets and phones.', 4),
+      ]),
+      pageGroup('cleanCode', 'Clean Code card', [
+        lineField('cleanCode', 'Heading'),
+        lineField('cleanCodeButton', 'Button'),
+      ]),
     ]),
-    pageSection('design', 'Distinct design', 'The card with the circles.', [
-      textField('text', 'Text'),
-      lineField('title', 'Title', 'In the middle circle: "Distinct".'),
-      lineField('subtitle', 'Line under the title', '"Design".'),
-      linesField('questions', 'Questions', 'The four around the circle: top, right, bottom, left.'),
+    pageSection('design', 'Distinct design', '', [
+      textField('text', 'Paragraph'),
+      pageGroup('circle', 'Circle', [
+        lineField('title', 'Heading'),
+        lineField('subtitle', 'Subheading'),
+        linesField('questions', 'Questions around it', 'Top, right, bottom, left.'),
+      ]),
     ]),
-    pageSection('copy', 'Copy that converts', 'The copywriting card. The animation of crossed-out words stays in the site’s code.', [
+    pageSection('copy', 'Copy that converts', '', [
       lineField('heading', 'Heading'),
-      lineField('lead', 'First sentence', 'Shown in bold.'),
-      textField('text', 'The rest', 'After the first sentence, on larger screens.'),
-      textField('textPhone', 'The rest, on phones'),
+      lineField('lead', 'Bold sentence'),
+      textField('text', 'Paragraph'),
+      textField('textPhone', 'Paragraph (tablet and phone)'),
+      pageGroup('animation', 'Animated sentence', [
+        lineField('animOpening', 'First line'),
+        lineField('animCrossed1', 'Crossed out (1)'),
+        lineField('animKept', 'Kept word'),
+        lineField('animCrossed2', 'Crossed out (2)'),
+        lineField('animCrossed3', 'Crossed out (3)'),
+        lineField('animClosing', 'Last words'),
+      ]),
     ]),
-    pageSection('solutions', 'Frustrations and solutions', 'The three cards under Frustrations → Solutions. Their animated titles stay in the site’s code.', [
+    pageSection('solutions', 'Frustrations and solutions', '', [
+      lineField('crossedHeading', 'Heading: crossed out'),
+      lineField('heading', 'Heading'),
       blocksField(
         'cards',
         'Cards',
-        'Generic → Beautiful site, Losing → Driving leads, One of many → a kind.',
-        [lineField('subheading', 'The frustration'), textField('text', 'The solution', undefined, 3)],
+        '',
+        [
+          lineField('titleCrossed', 'Title: crossed out'),
+          lineField('titleFirst', 'Title: first words'),
+          lineField('titleSecond', 'Title: last word', 'The question mark after it stays.'),
+          lineField('subheading', 'Heading', 'The frustration.'),
+          textField('text', 'Paragraph', 'The solution.', 3),
+        ],
         'subheading',
       ),
-      lineField('button', 'Button', 'Goes to Let’s Talk.'),
+      lineField('button', 'Button: Let’s talk'),
     ]),
-    pageSection('process', 'The process', 'The three steps: design, develop, deploy.', [
+    pageSection('process', 'The process', '', [
       lineField('heading', 'Heading'),
       blocksField(
         'steps',
         'Steps',
-        'Each with how long it takes, its name and what happens.',
-        [lineField('duration', 'How long', 'e.g. "2 weeks", or "∞"'), lineField('name', 'Name'), textField('text', 'What happens')],
+        '',
+        [lineField('duration', 'Duration'), lineField('name', 'Heading'), textField('text', 'Paragraph')],
         'name',
       ),
     ]),
-    pageSection('closing', 'Closing call', 'The end of the page: Ready . Set . Grow and the call to talk.', [
-      lineField('tagline', 'Tagline', '"Ready . Set . Grow"'),
-      lineField('heading', 'Heading', '"Lets Talk"'),
-      lineField('button', 'Button', 'Opens the booking page (Calendly).'),
+    pageSection('closing', 'Closing call', '', [
+      lineField('tagline', 'Tagline'),
+      lineField('heading', 'Heading'),
+      lineField('button', 'Button: Book a call'),
     ]),
-    pageSection('footer', 'Footer', 'The "contact me" footer that ends every page but Let’s Talk.', [
-      lineField('heading', 'Heading', '"contact me"'),
-      lineField('contactButton', 'Contact page button'),
-      lineField('callButton', 'Call button'),
+    // Global (2026-12-11): every page but Let's Talk shows this one footer, kept once, here
+    pageSection('footer', 'Footer', 'Ends every page but Let’s Talk.', [
+      lineField('heading', 'Heading'),
+      lineField('contactButton', 'Button: Contact'),
+      lineField('callButton', 'Button: Call'),
       lineField('instagram', 'Instagram handle'),
       lineField('linkedin', 'LinkedIn name'),
-      lineField('email', 'Email address', 'Shown in the footer; the email links use it too.'),
-      lineField('phone', 'Phone number', 'Shown in the footer; the phone links use it too.'),
-      lineField('getInContact', 'Get in contact heading'),
-      lineField('bookCall', 'Book a call button'),
-      lineField('quoteButton', 'Quote button'),
-      lineField('socials', 'Socials heading'),
-    ]),
+      lineField('email', 'Email address', 'The email links use it too.'),
+      lineField('phone', 'Phone number', 'The phone links use it too.'),
+      lineField('getInContact', 'Heading: Get in contact'),
+      lineField('bookCall', 'Button: Book a call'),
+      lineField('quoteButton', 'Button: Quote'),
+      lineField('socials', 'Heading: Socials'),
+    ], {global: true}),
   ],
   preview: {prepare: () => ({title: 'Home page'})},
 })

@@ -16,9 +16,9 @@ export const workPage = defineType({
   type: 'document',
   icon: CaseIcon,
   fields: [
-    pageSection('hero', 'Heading', 'The two large words over the projects: "my" and "work".', [
-      lineField('line1', 'First word'),
-      lineField('line2', 'Second word'),
+    pageSection('hero', 'Hero', '', [
+      lineField('line1', 'Heading 1'),
+      lineField('line2', 'Heading 2'),
     ]),
   ],
   preview: {prepare: () => ({title: 'Work page'})},
@@ -31,25 +31,25 @@ export const letsTalkPage = defineType({
   type: 'document',
   icon: CommentIcon,
   fields: [
-    pageSection('intro', 'Introduction', 'After "I’m Anastasios.": the line inviting a message, on the page and on the contact card.', [
-      textField('message', 'On the page', 'Followed by the email address.', 2),
-      textField('cardMessage', 'On the contact card', 'Followed by the email address.', 2),
-      lineField('hello', 'Card greeting', '"Hello,"'),
+    pageSection('intro', 'Introduction', '', [
+      textField('message', 'Paragraph', 'Followed by the email address.', 2),
+      textField('cardMessage', 'Contact card: paragraph', 'Followed by the email address.', 2),
+      lineField('hello', 'Contact card: greeting'),
     ]),
-    pageSection('contact', 'Contact', 'The phone number, the email address and the buttons beside them.', [
-      lineField('email', 'Email address', 'Shown on the page; the email links use it too.'),
-      lineField('phone', 'Phone number', 'Shown on the page; the phone links use it too.'),
-      lineField('bookButton', 'Book a call button', 'Opens the booking page (Calendly).'),
-      lineField('socialLabel', 'Social media label', 'Under the social buttons on the card.'),
-      lineField('callLabel', 'Schedule a call label', 'Under the call button on the card.'),
+    pageSection('contact', 'Contact', '', [
+      lineField('email', 'Email address', 'The email links use it too.'),
+      lineField('phone', 'Phone number', 'The phone links use it too.'),
+      lineField('bookButton', 'Button: Book a call'),
+      lineField('socialLabel', 'Label: Social media', 'On the contact card.'),
+      lineField('callLabel', 'Label: Schedule a call', 'On the contact card.'),
     ]),
-    pageSection('form', 'Quote form', 'The form’s heading, and what it says once sent or when something is missing. The field labels stay in the site’s code.', [
-      lineField('heading', 'Heading', '"Get Started"'),
-      lineField('subheading', 'Line under the heading', '"Free quote & audit"'),
-      lineField('successHeading', 'Sent: heading', '"Done!"'),
-      textField('success', 'Sent: message', undefined, 2),
-      lineField('successButton', 'Sent: button', 'Opens the booking page (Calendly).'),
-      lineField('error', 'Something missing', 'Shown when the form can’t be sent.'),
+    pageSection('form', 'Quote form', 'The form’s own labels stay in the site’s code.', [
+      lineField('heading', 'Heading'),
+      lineField('subheading', 'Subheading'),
+      lineField('successHeading', 'Once sent: heading'),
+      textField('success', 'Once sent: paragraph', undefined, 2),
+      lineField('successButton', 'Once sent: button'),
+      lineField('error', 'Error message', 'Shown when the form can’t be sent.'),
     ]),
   ],
   preview: {prepare: () => ({title: 'Let’s Talk page'})},
@@ -61,6 +61,6 @@ export const aboutPage = defineType({
   title: 'About page',
   type: 'document',
   icon: UserIcon,
-  fields: [pageSection('hero', 'Opening', 'The page’s heading. The page is a placeholder for now.', [lineField('heading', 'Heading')])],
+  fields: [pageSection('hero', 'Hero', 'The page is a placeholder for now.', [lineField('heading', 'Heading')])],
   preview: {prepare: () => ({title: 'About page'})},
 })
