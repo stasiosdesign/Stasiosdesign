@@ -3,6 +3,7 @@ import {defineLocations} from 'sanity/presentation'
 import {vercelProtectionBypassTool} from '@sanity/vercel-protection-bypass'
 import type {CmsProjectConfig} from '@stasiosdesign/sanity-cms'
 import {StudioIcon} from './components/StudioIcon'
+import {FORMS} from './forms'
 import {PAGES, schemaTypes} from './schemaTypes'
 
 /* Everything the CMS package (@stasiosdesign/sanity-cms) needs to know about
@@ -28,6 +29,10 @@ const LIVE_ORIGIN = process.env.SANITY_STUDIO_PRODUCTION_ORIGIN ?? ''
 const PUBLISH_ROUTE = 'https://stasiosdesign.vercel.app/api/publish'
 /** The Let's Talk form's submissions from Formspark (api/submissions.ts), on the same deployment, read-only */
 const SUBMISSIONS_ROUTE = 'https://stasiosdesign.vercel.app/api/submissions'
+/** The email that a client has submitted a form (api/form-notice.ts), on the same deployment */
+const NOTICE_ROUTE = 'https://stasiosdesign.vercel.app/api/form-notice'
+/** Who asks the questions: Stas, by their user ID in this Sanity project (Manage, Members) */
+const TEAM = ['pxac6fmAy']
 
 export const project: CmsProjectConfig = {
   projectId: '9k36yeeg',
@@ -104,6 +109,10 @@ export const project: CmsProjectConfig = {
     route: SUBMISSIONS_ROUTE,
     dashboard: {label: 'Open in Formspark', href: 'https://dashboard.formspark.io'},
   },
+
+  // Collaboration's forms: each a file in forms/, filled in at /form/<id>
+  // by whoever it is shared with, signed in to this Sanity project
+  clientForms: {forms: FORMS, team: TEAM, notify: NOTICE_ROUTE},
 
   plugins: [
     // The staging site (the Visual editor's preview) sits behind Vercel

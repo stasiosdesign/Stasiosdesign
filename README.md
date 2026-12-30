@@ -54,6 +54,31 @@ accepts a POST - Formspree, Basin, Formcarry, Getform, your own handler. Left un
 the visitor's email client with the answers prefilled and addressed to `stas@stasiosdesign.com`.
 The success and error states are the ones Webflow showed.
 
+### Clients' forms
+
+Questionnaires for a client during their project (a brief, content and files, feedback). They have
+nothing to do with the contact form above: a client opens one by its link, signs in with their Sanity
+account, and fills it in on a page of the Studio. How they work, for every Studio, is the CMS
+package's (its README, "Client forms"). What is this project's:
+
+- `studio/forms/`: each form is a file, listed in `index.ts`. The Studio makes none: a new one is
+  written here, checked by `npm test` in `studio/`, and goes online with the Studio. Its `id` and its
+  questions' ids never change once it has been shared, as the answers are kept under them. Never put
+  anything confidential in one: they are served with the Studio, which anyone can download.
+- `clientForms` in `studio/project.ts`: those forms, who asks them (`team`: Stas, by user ID) and the
+  route below.
+- `api/form-notice.ts`: emails that a form was submitted, through the Let's Talk form's Formspark form
+  (`PUBLIC_FORM_ENDPOINT`; no other variable is needed): who and which form, never an answer. It has no
+  access of its own: it reads that response's heading with the session of whoever submitted it. A
+  client's Studio is added to its `STUDIOS` when it gets its first form. `api/submissions.ts` leaves
+  these emails out of the Studio's Form Submissions.
+- The answers are documents of the `staging` dataset, `client-form.<form>.<user>`, which Sanity shows
+  only to people signed in to the project.
+
+A form for a client belongs in that client's own Studio, in its repository. The three here are this
+Studio's own, to try the system with and to copy the wording from. Clients are never invited to this
+Sanity project: anyone in it could read everything in it.
+
 ### Fonts
 
 The site is set in `urbane`, with `mixta-pro` italic for its accent words ("*website*"), both from the Adobe Fonts kit

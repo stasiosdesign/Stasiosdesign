@@ -61,6 +61,9 @@ const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 const isEmail = (value: string) => value.length <= 254 && EMAIL.test(value);
 const isWebAddress = (value: string) => /^https?:\/\/[^\s]+$/i.test(value);
 
+/** An email about a form a client submitted (api/form-notice.ts, NOTICE_FIELD), which goes through the same Formspark form: not an enquiry */
+const isNotice = (item: FormsparkSubmission) => !!item.data && typeof item.data === 'object' && 'Client-form' in item.data;
+
 /** The form's id in the address the site posts to (https://submit-form.com/<id>) */
 export function formIdOf(endpoint: string | undefined): string {
   if (!endpoint) return '';
@@ -198,7 +201,7 @@ export const GET = async (request: Request): Promise<Response> => {
       {
         ok: true,
         forms: [{ id: formId, label: 'Let’s Talk' }],
-        submissions: body.data.map(toSubmission),
+        submissions: body.data.filter((item) => !isNotice(item)).map(toSubmission),
         next: body.hasMore && body.nextCursor ? body.nextCursor : null,
         source: 'Formspark',
         at: new Date().toISOString(),
