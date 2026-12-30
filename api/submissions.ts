@@ -61,7 +61,7 @@ const EMAIL = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[a-z]{2,}$/i;
 const isEmail = (value: string) => value.length <= 254 && EMAIL.test(value);
 const isWebAddress = (value: string) => /^https?:\/\/[^\s]+$/i.test(value);
 
-/** An email about a form a client submitted (api/form-notice.ts, NOTICE_FIELD), which goes through the same Formspark form: not an enquiry */
+/** An email about a form a client submitted (api/form-notice.ts, NOTICE_FIELD): not an enquiry. They have a Formspark form of their own; the first two, tests of 30 Dec 2026, came through this one */
 const isNotice = (item: FormsparkSubmission) => !!item.data && typeof item.data === 'object' && 'Client-form' in item.data;
 
 /** The form's id in the address the site posts to (https://submit-form.com/<id>) */

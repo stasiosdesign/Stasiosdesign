@@ -67,11 +67,11 @@ package's (its README, "Client forms"). What is this project's:
   anything confidential in one: they are served with the Studio, which anyone can download.
 - `clientForms` in `studio/project.ts`: those forms, who asks them (`team`: Stas, by user ID) and the
   route below.
-- `api/form-notice.ts`: emails that a form was submitted, through the Let's Talk form's Formspark form
-  (`PUBLIC_FORM_ENDPOINT`; no other variable is needed): who and which form, never an answer. It has no
+- `api/form-notice.ts`: emails that a form was submitted, through a Formspark form of its own,
+  "Stasios Design - Client Sanity Forms" (`CLIENT_FORMS_ENDPOINT`, in Vercel's Production environment;
+  never the Let's Talk form's): who and which form, never an answer. It has no
   access of its own: it reads that response's heading with the session of whoever submitted it. A
-  client's Studio is added to its `STUDIOS` when it gets its first form. `api/submissions.ts` leaves
-  these emails out of the Studio's Form Submissions.
+  client's Studio is added to its `STUDIOS` when it gets its first form.
 - The answers are documents of the `staging` dataset, `client-form.<form>.<user>`, which Sanity shows
   only to people signed in to the project.
 

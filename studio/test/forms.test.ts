@@ -59,7 +59,8 @@ describe('the route', () => {
     doc = {...heading}
     conflicts = 0
     emailStatus = 200
-    process.env.PUBLIC_FORM_ENDPOINT = 'https://submit-form.com/test'
+    process.env.CLIENT_FORMS_ENDPOINT = 'https://submit-form.com/client-forms'
+    process.env.PUBLIC_FORM_ENDPOINT = 'https://submit-form.com/lets-talk'
     globalThis.fetch = async (input, init) => {
       const url = String(input)
       const body = JSON.parse(String(init?.body)) as Record<string, unknown>
@@ -80,6 +81,7 @@ describe('the route', () => {
   })
   afterEach(() => {
     globalThis.fetch = real
+    delete process.env.CLIENT_FORMS_ENDPOINT
     delete process.env.PUBLIC_FORM_ENDPOINT
   })
 
@@ -101,6 +103,18 @@ describe('the route', () => {
     // (asked again: nothing more is sent)
     assert.equal((await ask()).status, 200)
     assert.equal(emails().length, 1)
+  })
+
+  it('goes to the client forms’ own Formspark form, never the Let’s Talk one', async () => {
+    await ask()
+    assert.deepEqual(emails().map(({url}) => url), ['https://submit-form.com/client-forms'])
+    // (not set: no email at all, and it is asked for again on the next visit)
+    delete process.env.CLIENT_FORMS_ENDPOINT
+    doc = {...heading}
+    calls = []
+    assert.equal((await ask()).status, 502)
+    assert.equal(emails().length, 0)
+    assert.equal(doc?.notifiedAt, null)
   })
 
   it('never reads an answer', async () => {

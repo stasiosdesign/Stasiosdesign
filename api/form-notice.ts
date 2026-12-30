@@ -17,10 +17,10 @@
    meanwhile, so two open pages never send two; if the email is refused, the
    mark is taken off and the page asks again on the next visit.
 
-   The email goes the way the Let's Talk form's enquiries do: a submission
-   to the same Formspark form (PUBLIC_FORM_ENDPOINT), which emails the
-   studio. api/submissions.ts leaves these out of the Studio's Form
-   Submissions by their NOTICE_FIELD. Nothing is logged but a status. */
+   The email is a submission to a Formspark form of its own ("Client Sanity
+   Forms", CLIENT_FORMS_ENDPOINT), which emails the studio. Never the Let's
+   Talk form's: that one holds enquiries only, so without the variable no
+   email is sent. Nothing is logged but a status. */
 
 const API_VERSION = '2025-02-19';
 const TIMEOUT_MS = 8_000;
@@ -41,7 +41,7 @@ const studioAt = (origin: string | null): Studio | null => (origin && Object.has
 /** A response's document ID, as the package makes it (its responseId; studio/test/forms.test.ts checks the two agree) */
 export const RESPONSE_ID = /^client-form\.([a-z0-9]+(?:-[a-z0-9]+)*)\.([A-Za-z0-9_-]{1,80})$/;
 
-/** What tells these apart from the enquiries in the same Formspark form (api/submissions.ts, isNotice) */
+/** The email's first line: which form it was. (api/submissions.ts knows the first two, sent through the Let's Talk form, by it.) */
 export const NOTICE_FIELD = 'Client-form';
 
 export type Heading = { _rev: string; form: string; user: string; name?: string | null; email?: string | null; asked?: string | null; submittedAt?: string | null; notifiedAt?: string | null };
@@ -89,9 +89,9 @@ async function sanity<T>(studio: Studio, token: string, path: string, body: unkn
 }
 
 async function sendEmail(notice: Record<string, unknown>): Promise<boolean> {
-  const endpoint = process.env.PUBLIC_FORM_ENDPOINT;
+  const endpoint = process.env.CLIENT_FORMS_ENDPOINT;
   if (!endpoint) {
-    console.warn('[form-notice] no email is sent: PUBLIC_FORM_ENDPOINT is not set');
+    console.warn('[form-notice] no email is sent: CLIENT_FORMS_ENDPOINT is not set');
     return false;
   }
   try {
