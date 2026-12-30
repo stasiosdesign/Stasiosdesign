@@ -47,7 +47,9 @@ export const NOTICE_FIELD = 'Client-form';
 export type Heading = { _rev: string; form: string; user: string; name?: string | null; email?: string | null; asked?: string | null; submittedAt?: string | null; notifiedAt?: string | null };
 
 /** The email's words: who and which form, and where to read it. Never an answer. */
-export function noticeOf(heading: Heading, studio: Studio): Record<string, unknown> {
+/** id: the response's. Its end, not the user, is what the link opens: someone can have filled in the same form twice (the package's `several`). */
+export function noticeOf(heading: Heading, studio: Studio, id: string): Record<string, unknown> {
+  const person = RESPONSE_ID.exec(id)?.[2] ?? heading.user;
   let title = heading.form;
   try {
     title = (JSON.parse(heading.asked ?? '{}') as { title?: string }).title || title;
@@ -58,7 +60,7 @@ export function noticeOf(heading: Heading, studio: Studio): Record<string, unkno
   return {
     [NOTICE_FIELD]: title,
     Client: who,
-    'Read-the-answers': `${studio.url}/structure/${encodeURIComponent(`collaboration,form=${heading.form},person=${heading.user}`)}`,
+    'Read-the-answers': `${studio.url}/structure/${encodeURIComponent(`collaboration,form=${heading.form},person=${person}`)}`,
     _email: { subject: `${who} has submitted “${title}”`, from: 'Client forms' },
   };
 }
@@ -137,7 +139,7 @@ export const POST = async (request: Request): Promise<Response> => {
       // Changed since it was read (another page asking, or the studio opening it): read again
       if (claimed.status === 409) continue;
       if (!claimed.value) return answer(claimed.status === 403 ? 403 : 502, origin, 'It couldn’t be marked as told.');
-      if (await sendEmail(noticeOf(heading, studio))) return answer(200, origin);
+      if (await sendEmail(noticeOf(heading, studio, id))) return answer(200, origin);
       await sanity(studio, token, 'mutate', { mutations: [{ patch: { id, unset: ['notifiedAt'] } }] });
       return answer(502, origin, 'The email couldn’t be sent just now.');
     }

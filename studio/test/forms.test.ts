@@ -31,13 +31,17 @@ const heading: Heading = {
 describe('the email', () => {
   const studio = {projectId: 'x', dataset: 'staging', url: STUDIO}
   it('says who and which form, and where to read it', () => {
-    const notice = noticeOf(heading, studio)
+    const notice = noticeOf(heading, studio, ID)
     assert.equal(notice[NOTICE_FIELD], 'Website brief')
     assert.equal(notice.Client, 'Ana Example')
     assert.equal(decodeURIComponent(String(notice['Read-the-answers'])), `${STUDIO}/structure/collaboration,form=website-brief,person=pAbc123`)
   })
+  it('opens the right one of several from the same person', () => {
+    const notice = noticeOf(heading, studio, `${ID}-2`)
+    assert.match(decodeURIComponent(String(notice['Read-the-answers'])), /person=pAbc123-2$/)
+  })
   it('falls back to the address, and to the form’s id', () => {
-    const notice = noticeOf({...heading, name: null, email: 'ana@example.com', asked: 'not json'}, studio)
+    const notice = noticeOf({...heading, name: null, email: 'ana@example.com', asked: 'not json'}, studio, ID)
     assert.equal(notice.Client, 'ana@example.com')
     assert.equal(notice[NOTICE_FIELD], 'website-brief')
   })
