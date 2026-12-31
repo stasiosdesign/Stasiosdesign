@@ -21,8 +21,6 @@ const ID = formResponseId('website-brief', 'pAbc123')
 
 const heading: Heading = {
   _rev: 'r1',
-  form: 'website-brief',
-  user: 'pAbc123',
   name: 'Ana Example',
   asked: JSON.stringify({title: 'Website brief', sections: []}),
   submittedAt: '2026-12-30T10:00:00.000Z',
@@ -44,6 +42,14 @@ describe('the email', () => {
     const notice = noticeOf({...heading, name: null, email: 'ana@example.com', asked: 'not json'}, studio, ID)
     assert.equal(notice.Client, 'ana@example.com')
     assert.equal(notice[NOTICE_FIELD], 'website-brief')
+    for (const asked of [null, 'null', '{"title":{"a":1}}', '{"title":"  "}']) assert.equal(noticeOf({...heading, asked}, studio, ID)[NOTICE_FIELD], 'website-brief')
+  })
+  it('keeps what they typed as their name to one short line', () => {
+    const notice = noticeOf({...heading, name: `Ana\r\nBcc: someone@example.com\u2028\u202Ex${'y'.repeat(300)}`, asked: JSON.stringify({title: `Brief\n${'z'.repeat(300)}`})}, studio, ID)
+    const {subject} = notice._email as {subject: string}
+    for (const words of [String(notice.Client), String(notice[NOTICE_FIELD]), subject]) assert.ok(!/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(words), words)
+    assert.ok(String(notice.Client).startsWith('Ana Bcc: someone@example.com') && String(notice.Client).length <= 80)
+    assert.ok(String(notice[NOTICE_FIELD]).length <= 120)
   })
 })
 

@@ -44,23 +44,29 @@ export const RESPONSE_ID = /^client-form\.([a-z0-9]+(?:-[a-z0-9]+)*)\.([A-Za-z0-
 /** The email's first line: which form it was. (api/submissions.ts knows the first two, sent through the Let's Talk form, by it.) */
 export const NOTICE_FIELD = 'Client-form';
 
-export type Heading = { _rev: string; form: string; user: string; name?: string | null; email?: string | null; asked?: string | null; submittedAt?: string | null; notifiedAt?: string | null };
+export type Heading = { _rev: string; name?: string | null; email?: string | null; asked?: string | null; submittedAt?: string | null; notifiedAt?: string | null };
+
+/** Words the client's side wrote (their name, the title kept with their answers) on one line and of a length for a subject: nothing in them can add a line of its own to the email */
+const oneLine = (words: unknown, longest: number): string =>
+  typeof words !== 'string'
+    ? ''
+    : [...words.replace(/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}\s]+/gu, ' ').trim()].slice(0, longest).join('').trim();
 
 /** The email's words: who and which form, and where to read it. Never an answer. */
-/** id: the response's. Its end, not the user, is what the link opens: someone can have filled in the same form twice (the package's `several`). */
+/** id: the response's, checked by the route. The form and the person in the link are read from it, not from what the response says of itself; its end, not the user, is what the link opens, as someone can have filled in the same form twice (the package's `several`). */
 export function noticeOf(heading: Heading, studio: Studio, id: string): Record<string, unknown> {
-  const person = RESPONSE_ID.exec(id)?.[2] ?? heading.user;
-  let title = heading.form;
+  const [, form = '', person = ''] = RESPONSE_ID.exec(id) ?? [];
+  let title = form;
   try {
-    title = (JSON.parse(heading.asked ?? '{}') as { title?: string }).title || title;
+    title = oneLine((JSON.parse(heading.asked ?? '{}') as { title?: unknown } | null)?.title, 120) || title;
   } catch {
     // (its id says enough)
   }
-  const who = heading.name || heading.email || 'A client';
+  const who = oneLine(heading.name, 80) || oneLine(heading.email, 120) || 'A client';
   return {
     [NOTICE_FIELD]: title,
     Client: who,
-    'Read-the-answers': `${studio.url}/structure/${encodeURIComponent(`collaboration,form=${heading.form},person=${person}`)}`,
+    'Read-the-answers': `${studio.url}/structure/${encodeURIComponent(`collaboration,form=${form},person=${person}`)}`,
     _email: { subject: `${who} has submitted “${title}”`, from: 'Client forms' },
   };
 }
@@ -126,7 +132,7 @@ export const POST = async (request: Request): Promise<Response> => {
 
     for (let attempt = 0; attempt < ATTEMPTS; attempt += 1) {
       const read = await sanity<{ result: Heading | null }>(studio, token, 'query', {
-        query: '*[_id == $id && _type == "cmsFormResponse"][0]{_rev, form, user, name, email, asked, submittedAt, notifiedAt}',
+        query: '*[_id == $id && _type == "cmsFormResponse"][0]{_rev, name, email, asked, submittedAt, notifiedAt}',
         params: { id },
       });
       if (read.status === 401) return answer(401, origin, 'Sign in again.');
